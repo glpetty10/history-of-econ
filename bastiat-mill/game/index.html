@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Seen &amp; the Unseen — Bastiat and Mill</title>
+<meta name="description" content="A legislative game of Bastiat's seen-and-unseen and Mill's split between production and distribution. Hunt the hidden cost of each 1848 bill, keep the nation prosperous — and discover the fairness blind spot Bastiat's lens cannot see.">
+<style>
+  :root{
+    --bg:#0a1310; --panel:#122019; --panel2:#0d1813; --ink:#e7efe9; --muted:#8fa89a;
+    --rule:#223830; --accent:#59c79f; --accent2:#3ba77e;
+    --good:#59e0a3; --bad:#ff6f7a; --gold:#ffd266;
+    --seen:#59c79f; --unseen:#e3a860;
+    --prosp:#59c79f; --shares:#e3a860;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(120% 80% at 50% -10%, #15281f 0%, var(--bg) 60%);
+    color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.5;
+    min-height:100vh}
+  .wrap{max-width:920px;margin:0 auto;padding:0 16px}
+  header{padding:26px 0 12px}
+  .kick{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  h1{font-family:Georgia,serif;font-size:30px;margin:6px 0 2px;letter-spacing:-.01em}
+  h1 .b{color:var(--unseen)}
+  .tag{color:var(--muted);font-size:14px;margin:0;max-width:78ch}
+  .tag a{color:var(--accent);text-decoration:none}
+  .tag b{color:var(--ink)}
+
+  /* score meters */
+  .scores{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 8px}
+  @media(min-width:640px){.scores{grid-template-columns:1fr 1fr auto}}
+  .sc{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:13px 15px}
+  .sc .l{font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .sc .v{font-family:Georgia,serif;font-size:28px;margin-top:2px;line-height:1}
+  .sc.prosp .v{color:var(--prosp)}
+  .sc.shares .v{color:var(--shares)}
+  .sc .sub{font-size:11px;color:var(--muted);margin-top:4px}
+  .bar{height:7px;border-radius:5px;background:#1b2e26;overflow:hidden;margin-top:9px}
+  .bar > i{display:block;height:100%;border-radius:5px;transition:width .5s,background .3s}
+  .sessionchip{display:flex;flex-direction:column;justify-content:center;background:linear-gradient(180deg,#16271e,#0b1510);
+    border:1px solid var(--rule);border-radius:12px;padding:13px 18px;text-align:center;min-width:120px}
+  .sessionchip .dd{font-family:Georgia,serif;font-size:19px;font-weight:700}
+  .sessionchip .q{font-size:11px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-top:3px}
+
+  .target{font-size:11.5px;color:var(--muted);margin:2px 2px 2px;letter-spacing:.02em}
+  .target b{color:var(--ink)}
+
+  /* reform card */
+  .reform{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--rule);
+    border-radius:14px;padding:18px 18px 16px;margin:14px 0}
+  .reform .rno{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .reform h2{font-family:Georgia,serif;font-size:23px;margin:4px 0 8px;letter-spacing:-.01em}
+
+  .seenbox{border:1px solid var(--rule);border-left:3px solid var(--seen);border-radius:9px;padding:12px 14px;margin:0 0 12px;background:#0f1d17}
+  .seenbox .lbl{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--seen);font-weight:800;margin-bottom:5px}
+  .seenbox p{margin:0;font-size:15px;color:var(--ink)}
+
+  .unseenbox{border:1px solid var(--rule);border-left:3px solid var(--unseen);border-radius:9px;padding:12px 14px;margin:0 0 12px;
+    background:#1c1710;display:none}
+  .unseenbox.show{display:block;animation:rise .35s ease}
+  @keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .unseenbox .lbl{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--unseen);font-weight:800;margin-bottom:5px}
+  .unseenbox p{margin:0;font-size:15px;color:var(--ink)}
+  .unseenbox .mill{margin-top:9px;font-size:13px;color:var(--gold);font-weight:700}
+  .unseenbox .mill::before{content:"⚖ ";}
+
+  .ledger{display:none;flex-wrap:wrap;gap:8px 16px;margin:12px 0 2px;font-size:13px;color:var(--muted)}
+  .ledger.show{display:flex}
+  .ledger b{font-family:Georgia,serif;font-size:16px}
+  .ledger .lp{color:var(--prosp)} .ledger .ln{color:var(--shares)}
+
+  .actions{display:flex;gap:10px;margin:16px 0 2px;flex-wrap:wrap;align-items:center}
+  .btn{font:inherit;font-weight:800;font-size:14.5px;padding:12px 22px;border-radius:10px;border:1px solid var(--rule);
+    background:transparent;color:var(--muted);cursor:pointer}
+  .btn.reveal{border-color:var(--unseen);color:var(--unseen)}
+  .btn.reveal:hover{background:rgba(227,168,96,.12)}
+  .btn.pass{border-color:var(--good);color:#06130c;background:var(--good)}
+  .btn.veto{border-color:var(--bad);color:var(--bad)}
+  .btn.pass:hover{filter:brightness(1.08)} .btn.veto:hover{background:rgba(255,111,122,.12)}
+  .btn.ghost{color:var(--muted)}
+  .btn:disabled{opacity:.4;cursor:not-allowed}
+  .hint{font-size:12px;color:var(--muted);margin-left:2px}
+
+  /* log */
+  .log{background:var(--panel2);border:1px solid var(--rule);border-radius:12px;padding:4px 14px;max-height:360px;overflow:auto;margin-top:14px}
+  .ent{padding:12px 0;border-top:1px solid var(--rule);font-size:14px}
+  .ent:first-child{border-top:0}
+  .ent .hd{font-family:Menlo,monospace;font-size:11.5px;color:var(--gold);letter-spacing:.02em}
+  .ent .ver{margin-top:4px}
+  .ent .ver.agree{color:var(--good)} .ent .ver.diff{color:var(--bad)}
+  .ent .les{color:var(--muted);font-size:12.5px;margin-top:4px}
+  .ent .final{border-radius:8px;padding:13px;margin-top:7px;font-size:14.5px}
+  .ent .final.win{background:linear-gradient(90deg,rgba(89,224,163,.16),transparent)}
+  .ent .final.mid{background:linear-gradient(90deg,rgba(227,168,96,.16),transparent)}
+  .ent .final.lose{background:linear-gradient(90deg,rgba(255,111,122,.15),transparent)}
+
+  details.map{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:2px 16px;margin:18px 0}
+  details.map summary{cursor:pointer;font-weight:700;padding:12px 0;font-size:14px;color:var(--accent)}
+  details.map table{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:12px}
+  details.map td{padding:7px 8px;border-top:1px solid var(--rule);vertical-align:top}
+  details.map td:first-child{white-space:nowrap;font-weight:700}
+  footer{padding:14px 0 60px;color:var(--muted);font-size:12.5px}
+  footer a{color:var(--accent)}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="kick">History of Economic Thought · Build 4 · playable</p>
+    <h1>The Seen &amp; the <span class="b">Unseen</span></h1>
+    <p class="tag">🔎 Paris, 1848. You advise the Assembly. Each bill arrives with a glittering benefit the newspapers adore — the <b>Seen</b>. Before you vote, do what <b>Bastiat</b> demanded: hunt for the <b>Unseen</b>, the cost no headline prints. But watch the second meter. Some bills are efficient yet leave the many behind — the blind spot <b>Mill</b> exposed when he split <b>production</b> from <b>distribution</b>. &nbsp;·&nbsp; <a href="../">Read the explainer →</a></p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- SCORES -->
+  <div class="scores">
+    <div class="sc prosp">
+      <div class="l">📈 National Prosperity</div>
+      <div class="v" id="prospV">50</div>
+      <div class="sub">true wealth once the <b>unseen</b> cost is counted — Bastiat's axis</div>
+      <div class="bar"><i id="prospBar" style="width:50%;background:var(--prosp)"></i></div>
+    </div>
+    <div class="sc shares">
+      <div class="l">⚖️ Fair Shares</div>
+      <div class="v" id="sharesV">50</div>
+      <div class="sub">did the gains reach the many, or pool at the top? — Mill's axis</div>
+      <div class="bar"><i id="sharesBar" style="width:50%;background:var(--shares)"></i></div>
+    </div>
+    <div class="sessionchip">
+      <div class="dd" id="sess">Bill 1</div>
+      <div class="q" id="sessN">of 9</div>
+    </div>
+  </div>
+  <p class="target">🎯 Finish the session with <b>both</b> meters at <b>66 or higher</b>. Prosperity alone is not enough — that is the whole point.</p>
+
+  <!-- REFORM CARD -->
+  <div class="reform" id="reform"><!-- filled by JS --></div>
+
+  <div class="actions" id="actions">
+    <button class="btn reveal" id="reveal">🔎 Look for the Unseen</button>
+    <button class="btn pass" id="pass" disabled>✅ Pass it into law</button>
+    <button class="btn veto" id="veto" disabled>⛔ Veto</button>
+    <button class="btn ghost" id="reset" style="margin-left:auto">↺ New session</button>
+  </div>
+  <p class="hint" id="hint">Bastiat's rule: never vote on the Seen alone. Reveal the Unseen first.</p>
+
+  <!-- LOG -->
+  <div class="log" id="log"></div>
+
+  <!-- MAP -->
+  <details class="map">
+    <summary>What each piece really means (say this in your breakout room)</summary>
+    <table>
+      <tr><td>The Seen</td><td>The loud, visible benefit of a policy — the job created, the industry saved. Newspapers and voters stop here.</td></tr>
+      <tr><td>The Unseen</td><td>Bastiat's <b>"ce qu'on ne voit pas"</b>: the cost that never makes the headline — the purchase never made, the consumer quietly overcharged, the resource used up elsewhere. This is <b>opportunity cost</b>, decades early.</td></tr>
+      <tr><td>The broken window / candlemakers / negative railway</td><td>Bastiat's own fallacies. Each has a dazzling Seen and a ruinous Unseen. Pass them and Prosperity falls — destruction and protection don't create wealth, they move it and waste some.</td></tr>
+      <tr><td>Free trade &amp; disbanding surplus troops</td><td>The reverse: an ugly, <em>visible</em> short-term loss hiding a large <em>unseen</em> gain. Pass them — Bastiat's lens says the hidden benefit outweighs the loud cost.</td></tr>
+      <tr><td>National Prosperity</td><td>The size and efficiency of the pie — Bastiat's single meter. His method keeps it high by killing make-work fallacies.</td></tr>
+      <tr><td>Fair Shares</td><td><b>Mill's</b> second meter, which Bastiat's framework doesn't have. The land-value tax and the worker co-op barely touch production, but they change <em>who gets the gains</em>. Distribution, Mill said, is "a matter of human institution solely."</td></tr>
+      <tr><td>The twist</td><td>Play it as a pure Bastiatian — call every tax "plunder" — and you'll ace Prosperity but miss Fair Shares. That gap <em>is</em> the crack Mill found in the harmony doctrine.</td></tr>
+    </table>
+  </details>
+
+</main>
+
+<footer class="wrap">
+  A learning model of Frédéric Bastiat's <em>That Which Is Seen, and That Which Is Not Seen</em> (1850) and John Stuart Mill's production/distribution distinction (<em>Principles of Political Economy</em>, 1848). The bills are set in 1848 France for flavour; the numbers are illustrative, not historical tallies — the seen/unseen habit and the fairness blind spot are the real lessons.
+  &nbsp;·&nbsp; <a href="../">Explainer</a> · <a href="../../">All builds</a>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  // Each bill: seen, unseen, prosperity delta, shares delta, smart move, lesson.
+  // kind "bastiat" = a seen/unseen case; kind "mill" = a distribution case Bastiat's lens can't see.
+  var DECK = [
+    { id:"window", kind:"bastiat", title:"Subsidise window-breaking to help glaziers",
+      seen:"Unemployment is high. A deputy proposes paying urchins to break windows: glaziers will be flooded with work, and their wages will circulate through every shop in Paris. Visible jobs, created overnight.",
+      unseen:"The six francs for each pane would have bought shoes, or bread, or a book — orders that now vanish. The shoemaker's loss is exactly the glazier's gain, minus one destroyed window. France is poorer by every pane.",
+      mill:"", prosperity:-9, shares:-2, smart:"veto",
+      lesson:"The original broken-window fallacy. Destruction never creates wealth; it only redirects spending and wastes a window. Veto." },
+
+    { id:"candles", kind:"bastiat", title:"The Candlemakers' Petition: block out the sun",
+      seen:"Candle- and lamp-makers beg for a law closing all shutters and skylights. Shut out the sun's free light and the lighting trade — wax, tallow, wicks, whale-oil — will boom. A whole industry saved, thousands employed.",
+      unseen:"Every person in France would pay more for light they used to get free. The candlemakers' gain is a tax on all 36 million consumers. Bastiat wrote this as satire — it is every tariff in miniature.",
+      mill:"", prosperity:-10, shares:-4, smart:"veto",
+      lesson:"Protection enriches one visible producer by quietly robbing every invisible consumer. The sharpest joke in economics. Veto." },
+
+    { id:"railway", kind:"bastiat", title:"Build a 'negative railway' with a gap at every town",
+      seen:"To spread the benefits, deputies propose breaking the Paris–Madrid line at every town, forcing passengers to unload and reload. Porters, carters, and innkeepers in each town will prosper from the stop.",
+      unseen:"The entire point of a railway — fast, cheap transport — is destroyed. Taken to its logic, the most 'beneficial' railway would be nothing but gaps: a road. The porters' wages come straight out of every traveller and shipper.",
+      mill:"", prosperity:-8, shares:-2, smart:"veto",
+      lesson:"Bastiat's reductio: if interruptions help, why have a railway at all? Make-work destroys the very value it claims to spread. Veto." },
+
+    { id:"tariff", kind:"bastiat", title:"A protective tariff on foreign iron",
+      seen:"Cheap English iron is undercutting French foundries. A heavy import duty will save the ironmasters and their workers — visible factories kept open, visible jobs preserved.",
+      unseen:"Every buyer of iron — farmers needing tools, builders, railways, and in turn their customers — pays more. The many spend a little extra so the few keep their market. More is lost across the economy than the foundries gain.",
+      mill:"", prosperity:-7, shares:-3, smart:"veto",
+      lesson:"The classic tariff trade-off: concentrated, visible gains; diffuse, invisible losses that are larger in total. Veto." },
+
+    { id:"army", kind:"bastiat", title:"Disband a hundred thousand surplus soldiers",
+      seen:"The army is far larger than defence requires. Discharging 100,000 idle soldiers looks heartless — a hundred thousand men thrown out of work, a visible shock.",
+      unseen:"The taxes that fed, clothed, and armed them now stay in taxpayers' pockets, where they fund real, productive demand — and the men return to farms and workshops to produce instead of to wait in barracks. The nation gains twice.",
+      mill:"", prosperity:+8, shares:+1, smart:"pass",
+      lesson:"Bastiat's own example: the Seen is the discharged soldier; the Unseen is the taxpayer's freed money AND the soldier's recovered labour. Pass." },
+
+    { id:"freetrade", kind:"bastiat", title:"Repeal the tariffs — open France to free trade",
+      seen:"Opening the borders will force a few protected trades to shrink. Owners will complain loudly of ruin; some shops will visibly close. The press will call it a betrayal.",
+      unseen:"Every consumer gets cheaper goods; capital and workers move from what France does badly to what it does well; exports grow as trading partners can finally earn francs to spend. The hidden gain dwarfs the visible loss, and it reaches everyone.",
+      mill:"", prosperity:+10, shares:+3, smart:"pass",
+      lesson:"Bastiat's life's cause. Free trade's costs are concentrated and seen; its benefits are spread thin, invisible, and far larger. Pass." },
+
+    { id:"workshops", kind:"bastiat", title:"The National Workshops: guaranteed state make-work",
+      seen:"Revolutionary Paris is starving and angry. The state opens National Workshops paying every unemployed man a daily wage to dig and fill ditches. Visible relief, visible calm in the streets.",
+      unseen:"The wages are taxed away from productive farms and firms, which then hire fewer people — and the 'work' itself produces little of value. Bastiat saw make-work as a broken window with a kind face: it relieves distress without creating wealth.",
+      mill:"It eases real suffering, though — and that exposes the limit. Bastiat can tell you the scheme is inefficient; he cannot tell you what to do about the hunger. That question is about distribution, and his lens is blind to it.",
+      prosperity:-6, shares:+3, smart:"veto",
+      lesson:"The honest Bastiatian call is veto — make-work wastes more than it relieves. But hold the discomfort: it worked on efficiency, yet it leaves the real distress unanswered. That gap is Mill's opening." },
+
+    { id:"landtax", kind:"mill", title:"Tax the 'unearned increment' on land values",
+      seen:"As Paris grows, landowners grow rich doing nothing — their plots soar in value purely because the city swells around them. A deputy proposes taxing that windfall. Landlords cry 'plunder!' — a Bastiat word exactly.",
+      unseen:"There is almost no hidden cost to production: the land does not move, the owner did nothing to earn the rise, and nothing is discouraged. The 'unseen' here is a <em>benefit</em> — revenue that can lighten taxes on actual work and effort.",
+      mill:"This is pure Mill. Production is untouched; only distribution changes. Bastiat's lens sees a tax and shouts 'plunder'; Mill sees a human choice about sharing a windfall nobody created. His framework has a meter for this. Bastiat's does not.",
+      prosperity:0, shares:+8, smart:"pass",
+      lesson:"The land-value tax: raise Fair Shares with essentially no hit to production. 'Plunder' or 'justice' depends entirely on whether you think distribution is natural law (Bastiat) or human choice (Mill). Pass to serve the many." },
+
+    { id:"coop", kind:"mill", title:"Charter worker-owned cooperatives",
+      seen:"Factory profits are soaring while wages stagnate — the market working 'efficiently,' Bastiat would say, in perfect harmony. A bill offers charters and credit to firms owned by their own workers.",
+      unseen:"Co-ops don't shrink the pie — motivated worker-owners often produce as much or more. What changes is who receives the gains: the people doing the work, rather than a distant owner. The 'unseen' is a quiet shift in who the harmony is for.",
+      mill:"Mill's favourite reform. It changes distribution without central planning and without wrecking production — proof that his split is practical, not just philosophical. Bastiat sees only 'harmony' in the status quo and no reason to act.",
+      prosperity:+3, shares:+7, smart:"pass",
+      lesson:"Cooperatives move Fair Shares up while production holds or rises. This is Mill's whole point made concrete: you can change who gets what without breaking how much gets made. Pass." }
+  ];
+
+  var TARGET = 66;
+  var state;
+
+  function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;} return a; }
+  function clamp(x){ return Math.max(0,Math.min(100,x)); }
+
+  function reset(){
+    state = { order:shuffle(DECK), i:0, prosp:50, shares:50, revealed:false, over:false,
+              vetoedMill:0, passedFallacy:0 };
+    document.getElementById('log').innerHTML='';
+    logEnt('🔎 The session opens',
+      'Nine bills await your vote. For each, reveal the Unseen before you decide — then judge not only whether France grows richer, but whether the gains reach the many.',
+      'Goal: finish with BOTH National Prosperity and Fair Shares at '+TARGET+' or higher. Bastiat\'s method wins you the first. Only Mill\'s wins you the second.', null,null);
+    render();
+  }
+
+  function render(){
+    document.getElementById('prospV').textContent = Math.round(state.prosp);
+    document.getElementById('sharesV').textContent = Math.round(state.shares);
+    var pB=document.getElementById('prospBar'), sB=document.getElementById('sharesBar');
+    pB.style.width = clamp(state.prosp)+'%';
+    pB.style.background = state.prosp>=TARGET?'var(--good)':(state.prosp>=35?'var(--prosp)':'var(--bad)');
+    sB.style.width = clamp(state.shares)+'%';
+    sB.style.background = state.shares>=TARGET?'var(--good)':(state.shares>=35?'var(--shares)':'var(--bad)');
+
+    var reformEl = document.getElementById('reform');
+    var reveal=document.getElementById('reveal'), pass=document.getElementById('pass'),
+        veto=document.getElementById('veto'), hint=document.getElementById('hint');
+
+    if(state.over || state.i>=state.order.length){
+      reformEl.innerHTML = '<div class="rno">Session closed</div><h2>The legislative session is over.</h2>'+
+        '<p style="color:var(--muted);margin:0">Read the final verdict in the ledger below, then start a new session to test a different set of judgments.</p>';
+      reveal.disabled=true; pass.disabled=true; veto.disabled=true; hint.style.display='none';
+      document.getElementById('sess').textContent='Final';
+      document.getElementById('sessN').textContent='';
+      return;
+    }
+
+    hint.style.display='';
+    document.getElementById('sess').textContent='Bill '+(state.i+1);
+    document.getElementById('sessN').textContent='of '+state.order.length;
+
+    var r = state.order[state.i];
+    var millHtml = r.mill ? '<div class="mill">'+r.mill+'</div>' : '';
+    reformEl.innerHTML =
+      '<div class="rno">Bill '+(state.i+1)+' on the desk'+(r.kind==='mill'?' · a question of distribution':'')+'</div>'+
+      '<h2>'+r.title+'</h2>'+
+      '<div class="seenbox"><div class="lbl">👁 What is seen</div><p>'+r.seen+'</p></div>'+
+      '<div class="unseenbox'+(state.revealed?' show':'')+'" id="ubox"><div class="lbl">🔎 What is not seen</div><p>'+r.unseen+'</p>'+millHtml+'</div>'+
+      '<div class="ledger'+(state.revealed?' show':'')+'" id="led">'+
+        '<span>If passed → Prosperity <b class="lp">'+signed(r.prosperity)+'</b></span>'+
+        '<span>Fair Shares <b class="ln">'+signed(r.shares)+'</b></span>'+
+      '</div>';
+
+    reveal.disabled = state.revealed;
+    pass.disabled = !state.revealed;
+    veto.disabled = !state.revealed;
+    hint.textContent = state.revealed
+      ? 'Now decide. A positive number means passing helps that meter; a negative means it hurts.'
+      : 'Bastiat\'s rule: never vote on the Seen alone. Reveal the Unseen first.';
+  }
+
+  function signed(n){ return (n>0?'+':'')+n; }
+
+  function doReveal(){
+    if(state.over) return;
+    state.revealed=true;
+    render();
+  }
+
+  function decide(pass){
+    if(state.over || state.i>=state.order.length || !state.revealed) return;
+    var r = state.order[state.i];
+
+    if(pass){ state.prosp += r.prosperity; state.shares += r.shares; }
+
+    var agree = (pass && r.smart==='pass') || (!pass && r.smart==='veto');
+    // track the two instructive mistakes
+    if(!pass && r.kind==='mill') state.vetoedMill++;
+    if(pass && r.prosperity<0 && r.kind==='bastiat') state.passedFallacy++;
+
+    var verText;
+    if(pass){
+      verText = 'Passed. Prosperity '+signed(r.prosperity)+', Fair Shares '+signed(r.shares)+'.';
+    } else {
+      verText = (r.prosperity<0 && r.smart==='veto')
+        ? 'Vetoed — rightly: the Unseen would have cost '+Math.abs(r.prosperity)+' prosperity.'
+        : 'Vetoed. You pass up Prosperity '+signed(r.prosperity)+' and Fair Shares '+signed(r.shares)+'.';
+    }
+
+    logEnt('Bill '+(state.i+1)+': '+r.title+' — '+(pass?'PASSED':'VETOED'),
+      verText, r.lesson, null, null, agree?'agree':'diff');
+
+    state.i++;
+    state.revealed=false;
+    if(state.i>=state.order.length){ finish(); }
+    render();
+  }
+
+  function finish(){
+    state.over=true;
+    var p=Math.round(state.prosp), s=Math.round(state.shares);
+    var cls, msg;
+
+    if(state.passedFallacy>=2){
+      cls='lose';
+      msg='🪟 <b>The broken-window legislator.</b> You passed make-work and protection schemes that dazzled on the Seen and bled on the Unseen — Prosperity finished at '+p+'. Bastiat\'s one demand is that you look past the visible job to the invisible cost that pays for it. Start again and, for each bill, ask: <em>whose purchase never gets made?</em>';
+    } else if(p>=TARGET && s>=TARGET){
+      cls='win';
+      msg='🏆 <b>Bastiat\'s eye and Mill\'s conscience.</b> Prosperity '+p+' AND Fair Shares '+s+' — both targets met. You used the seen/unseen lens to kill the make-work fallacies and pass free trade, and then you did the thing Bastiat\'s framework can\'t: you treated distribution as a choice and raised the many\'s share (the land tax, the co-ops) without wrecking production. That is exactly Mill\'s correction to the harmony doctrine, in action.';
+    } else if(p>=TARGET && s<TARGET && state.vetoedMill>=1){
+      cls='mid';
+      msg='⚖️ <b>A pure Bastiatian — and that is the lesson.</b> Prosperity soared to '+p+', but Fair Shares stalled at '+s+'. You judged every bill by efficiency and called the redistributive ones "plunder," so you vetoed the land tax and/or the co-ops. Here is Mill\'s whole point: Bastiat\'s lens has <em>no meter</em> for how the gains are shared. Production can be perfectly harmonious while distribution stays unjust — and no amount of seen/unseen reasoning will tell you that, because it isn\'t an efficiency question. This blind spot is the crack through which Marx walks in Build 5.';
+    } else if(p>=TARGET && s<TARGET){
+      cls='mid';
+      msg='📈 <b>Rich, but lopsided.</b> Prosperity '+p+' clears the bar; Fair Shares '+s+' does not. You kept the pie growing but didn\'t use Mill\'s distribution lever enough to spread it. Remember his split: raising the many\'s share (land-value tax, cooperatives) need not shrink production at all. Try again and serve both.';
+    } else if(s>=TARGET && p<TARGET){
+      cls='mid';
+      msg='🤝 <b>Fair, but poorer.</b> Fair Shares '+s+' is strong, but Prosperity only reached '+p+' — you likely vetoed the genuine gains (free trade, disbanding surplus troops) whose Unseen benefit outweighs their loud, visible cost, or passed a make-work scheme or two. Bastiat is right that you must <em>act</em> when the hidden gain is real. Try again and keep both meters up.';
+    } else {
+      cls='lose';
+      msg='🕯️ <b>The session misfired.</b> Prosperity '+p+', Fair Shares '+s+' — both short of '+TARGET+'. Reveal every Unseen, veto the schemes whose hidden cost exceeds their visible benefit, pass the ones whose hidden benefit exceeds their visible cost — and use the distribution bills to lift the many. Bastiat for the first meter, Mill for the second.';
+    }
+
+    logEnt('🔎 THE SESSION IS CLOSED', 'National Prosperity: '+p+' · Fair Shares: '+s+'  (target '+TARGET+' each)',
+      '', msg, cls);
+  }
+
+  function logEnt(hd, ver, les, finalHtml, cls2, verClass){
+    var log=document.getElementById('log');
+    var d=document.createElement('div'); d.className='ent';
+    d.innerHTML='<div class="hd">'+hd+'</div>'
+      +(ver?'<div class="ver '+(verClass||'')+'">'+ver+'</div>':'')
+      +(les?'<div class="les">'+les+'</div>':'')
+      +(finalHtml?'<div class="final '+(cls2||'')+'">'+finalHtml+'</div>':'');
+    log.insertBefore(d, log.firstChild);
+  }
+
+  document.getElementById('reveal').addEventListener('click', doReveal);
+  document.getElementById('pass').addEventListener('click', function(){ decide(true); });
+  document.getElementById('veto').addEventListener('click', function(){ decide(false); });
+  document.getElementById('reset').addEventListener('click', reset);
+  reset();
+})();
+</script>
+</body>
+</html>

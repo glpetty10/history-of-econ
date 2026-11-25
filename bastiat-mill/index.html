@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bastiat &amp; Mill — Harmony at Its Height, and the First Crack</title>
+<meta name="description" content="Frédéric Bastiat and John Stuart Mill: the seen and the unseen, the harmony of interests pushed to its limit, and Mill's fateful split between the laws of production and the laws of distribution — the idea that cracks the harmony doctrine open. Build 4, History of Economic Thought.">
+<style>
+  :root{
+    --bg:#f2f3ef;
+    --ink:#191c1a;
+    --muted:#525a53;
+    --rule:#d4d6cc;
+    --card:#fffdf8;
+    --accent:#1a6b54;      /* green — Bastiat / the harmony of interests */
+    --accent-soft:#e1efe8;
+    --link:#1f7258;
+    --mill:#b4621c;        /* amber — Mill / distribution, reform, the crack */
+    --mill-soft:#f6e8d5;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#0d100e; --ink:#e6eae6; --muted:#9aa49c; --rule:#283029;
+      --card:#141814; --accent:#5fc6a3; --accent-soft:#122820;
+      --link:#6fd0ac; --mill:#e3a860; --mill-soft:#2c2112;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0d100e; --ink:#e6eae6; --muted:#9aa49c; --rule:#283029;
+    --card:#141814; --accent:#5fc6a3; --accent-soft:#122820;
+    --link:#6fd0ac; --mill:#e3a860; --mill-soft:#2c2112;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:Georgia,"Iowan Old Style","Times New Roman",serif;
+    line-height:1.65; font-size:19px;
+  }
+  .wrap{max-width:720px; margin:0 auto; padding:0 20px}
+  header.masthead{padding:64px 0 40px; border-bottom:1px solid var(--rule)}
+  .kicker{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    text-transform:uppercase; letter-spacing:.14em; font-size:12.5px;
+    color:var(--accent); font-weight:700; margin:0 0 18px;
+  }
+  h1{font-size:40px; line-height:1.12; margin:0 0 10px; font-weight:700; letter-spacing:-0.01em}
+  .dates{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; font-size:14px; color:var(--muted); margin:0 0 22px}
+  .bigq{
+    font-style:italic; font-size:21px; color:var(--ink);
+    border-left:3px solid var(--accent); padding:4px 0 4px 18px; margin:22px 0 0;
+  }
+  .bigq span{display:block; font-style:normal; font-size:14px; color:var(--muted); margin-top:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+  main{padding:8px 0 40px}
+  section{padding:38px 0; border-bottom:1px solid var(--rule)}
+  h2{
+    font-size:13px; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    text-transform:uppercase; letter-spacing:.12em; color:var(--accent); font-weight:700;
+    margin:0 0 6px;
+  }
+  h2.m{color:var(--mill)}
+  h3{font-size:26px; line-height:1.2; margin:0 0 16px; font-weight:700; letter-spacing:-0.01em}
+  p{margin:0 0 18px}
+  a{color:var(--link)}
+  strong{font-weight:700}
+  .lead{font-size:21px}
+  blockquote{
+    margin:26px 0; padding:20px 22px; background:var(--card);
+    border:1px solid var(--rule); border-left:3px solid var(--accent); border-radius:4px;
+    font-size:19px;
+  }
+  blockquote.m{border-left-color:var(--mill)}
+  blockquote p{margin:0 0 8px}
+  blockquote cite{display:block; font-style:normal; font-size:13.5px; color:var(--muted);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+
+  /* the two writers up top */
+  .duo{display:grid; gap:14px; grid-template-columns:1fr; margin:24px 0 6px}
+  @media(min-width:560px){.duo{grid-template-columns:1fr 1fr}}
+  .who{background:var(--card); border:1px solid var(--rule); border-radius:12px; padding:16px 18px 15px;
+    border-top:3px solid var(--accent)}
+  .who.mill{border-top-color:var(--mill)}
+  .who .nm{font-size:20px; font-weight:700; line-height:1.15}
+  .who .yr{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; font-size:12px; color:var(--muted); margin:2px 0 9px}
+  .who .one{font-size:15px; color:var(--muted); margin:0}
+  .who .one b{color:var(--ink)}
+
+  .ctable{width:100%; border-collapse:collapse; margin:22px 0; font-size:16px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; background:var(--card);
+    border:1px solid var(--rule); border-radius:8px; overflow:hidden}
+  .ctable th,.ctable td{padding:11px 13px; border-top:1px solid var(--rule); text-align:left; vertical-align:top}
+  .ctable thead th{background:var(--accent-soft); border-top:0; font-size:12.5px; letter-spacing:.04em}
+  .ctable td:first-child,.ctable th:first-child{font-weight:700; white-space:nowrap}
+  .ctable .hi{color:var(--accent); font-weight:800}
+  .ctable .hm{color:var(--mill); font-weight:800}
+
+  /* seen / unseen split box */
+  .su{display:grid; gap:0; grid-template-columns:1fr; margin:22px 0; border:1px solid var(--rule);
+    border-radius:10px; overflow:hidden; background:var(--card)}
+  @media(min-width:560px){.su{grid-template-columns:1fr 1fr}}
+  .su .half{padding:16px 18px}
+  .su .seen{border-bottom:1px solid var(--rule)}
+  @media(min-width:560px){.su .seen{border-bottom:0; border-right:1px solid var(--rule)}}
+  .su .lbl{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; font-size:11px; font-weight:800;
+    letter-spacing:.1em; text-transform:uppercase; margin:0 0 7px}
+  .su .seen .lbl{color:var(--accent)}
+  .su .unseen{background:var(--accent-soft)}
+  .su .unseen .lbl{color:var(--mill)}
+  .su p{font-size:15.5px; margin:0; color:var(--ink)}
+
+  .cards{display:grid; gap:14px; margin:22px 0}
+  @media(min-width:560px){.cards.two{grid-template-columns:1fr 1fr}}
+  .card{background:var(--card); border:1px solid var(--rule); border-radius:8px; padding:18px 20px}
+  .card h4{margin:0 0 8px; font-size:18px}
+  .card p{margin:0; font-size:16.5px; color:var(--muted)}
+  .card p.body{color:var(--ink)}
+  ul.checks{list-style:none; padding:0; margin:18px 0}
+  ul.checks li{padding:14px 0; border-top:1px solid var(--rule)}
+  ul.checks li:last-child{border-bottom:1px solid var(--rule)}
+  ul.checks b{display:block; font-size:18px}
+  ul.checks span{font-size:16.5px; color:var(--muted)}
+  .verdict{background:var(--accent-soft); border:1px solid var(--rule); border-radius:8px; padding:22px 24px; margin:22px 0}
+  .verdict.m{background:var(--mill-soft)}
+  .verdict p{margin:0; font-size:18.5px}
+  footer{padding:40px 0 80px; color:var(--muted); font-size:14.5px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+  footer a{color:var(--link)}
+  footer h2{margin-bottom:12px}
+  footer ul{margin:0; padding-left:20px}
+  footer li{margin:0 0 8px}
+  .backlink{display:inline-block; margin-top:14px}
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <p class="kicker">History of Economic Thought · Build 4</p>
+    <h1>Bastiat &amp; Mill: harmony at its height — and the first crack</h1>
+    <p class="dates">Frédéric Bastiat 1801–1850 · John Stuart Mill 1806–1873</p>
+    <p class="bigq">Does market exchange harmonize our interests, or conceal a conflict between them?
+      <span>Bentham, Say and Senior (Build 3) rebuilt the case for harmony. These two take it to its two possible ends. <strong>Bastiat</strong> pushes the harmony of interests to its absolute limit: leave the market alone and <em>all</em> honest interests fall into accord — so completely that any interference is "plunder." <strong>Mill</strong>, the century's great synthesizer, tries to hold the whole tradition together — and in doing so quietly splits economics in two: the laws of <em>production</em>, which are fixed like physics, and the laws of <em>distribution</em>, which are "a matter of human institution solely." That one distinction lets conflict, reform, and even socialism back in through the front door — and hands Marx his opening in Build 5.</span>
+    </p>
+    <p style="margin:22px 0 0"><a href="game/" style="display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-weight:700;font-size:15px;padding:12px 22px;border-radius:8px">🔎 Play the game: The Seen &amp; the Unseen →</a></p>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <section>
+    <h2>Two writers, opposite fates</h2>
+    <h3>Who they are, in one line each</h3>
+    <p class="lead">Both inherit the harmony tradition. One believes it so fiercely he turns it into a crusade; the other believes it carefully enough to find the place where it breaks.</p>
+    <div class="duo">
+      <div class="who">
+        <div class="nm">Frédéric Bastiat</div>
+        <div class="yr">1801–1850 · France · journalist &amp; polemicist</div>
+        <p class="one">The great popularizer of <b>free trade and the harmony of interests</b>. His method — always count <b>"what is not seen,"</b> not just what is — is one of economics' most durable gifts, even as our textbook files him as its purest <b>apologist</b>.</p>
+      </div>
+      <div class="who mill">
+        <div class="nm">John Stuart Mill</div>
+        <div class="yr">1806–1873 · England · philosopher &amp; economist</div>
+        <p class="one">The <b>synthesizer</b> whose <i>Principles of Political Economy</i> (1848) ruled the subject for half a century. By splitting <b>production</b> from <b>distribution</b>, he turned how we share the wealth into a <b>choice</b> — and cracked the harmony doctrine from inside.</p>
+      </div>
+    </div>
+    <p>They sit at the two poles of the harmony story. Bastiat is harmony asserted without reservation, aimed like a weapon at protectionists and socialists alike. Mill is harmony examined so honestly that he concedes the one thing Bastiat never would: that the market's <em>output</em> may follow natural law, but the <em>division</em> of that output is ours to arrange, for better or worse. Put them side by side and you watch the harmony-of-interests tradition reach its height and begin to give way in the same breath.</p>
+  </section>
+
+  <section>
+    <h2>Bastiat · the method</h2>
+    <h3>The seen and the unseen</h3>
+    <p>Bastiat's single most valuable idea is a habit of mind. In his 1850 pamphlet <em>That Which Is Seen, and That Which Is Not Seen</em>, he insists that every economic act has effects you can see and effects you cannot — and that bad reasoning comes from stopping at the first.</p>
+    <blockquote>
+      <p>"There is only one difference between a bad economist and a good one: the bad economist confines himself to the <em>visible</em> effect; the good economist takes into account both the effect that can be seen and those effects that must be <em>foreseen</em>."</p>
+      <cite>— Bastiat, <em>Ce qu'on voit et ce qu'on ne voit pas</em> (1850), opening</cite>
+    </blockquote>
+    <p>His famous illustration is the <strong>broken window</strong>. A boy smashes a shopkeeper's window. Onlookers console the shopkeeper: at least the glazier now has work, and his wages will circulate — isn't the breakage almost a public good? Bastiat says look harder:</p>
+    <div class="su">
+      <div class="half seen">
+        <p class="lbl">What is seen</p>
+        <p>The glazier is paid six francs to replace the glass. Everyone watches the money change hands and concludes that destruction "creates jobs."</p>
+      </div>
+      <div class="half unseen">
+        <p class="lbl">What is not seen</p>
+        <p>The six francs would have bought shoes, or a book. That order is <em>never placed</em>. Society is out one window and no richer — the glazier's gain is the shoemaker's silent loss.</p>
+      </div>
+    </div>
+    <p>What Bastiat is reaching for, decades early and in plain French, is what we now call <strong>opportunity cost</strong>: the real price of anything is the next-best thing you gave up to get it, including the things that, because they never happen, leave no trace. This is the engine behind the game attached to this build — you sit in the 1848 Assembly and judge glittering bills by hunting for the cost no newspaper prints.</p>
+  </section>
+
+  <section>
+    <h2>Bastiat · the crusade</h2>
+    <h3>Harmony as a weapon</h3>
+    <p>Bastiat turned that method into a career of brilliant, funny demolitions of protectionism, collected as his <em>Economic Sophisms</em>. The most famous is the <strong>Candlemakers' Petition</strong>, a satire in which France's candlemakers beg the government to block out the sun — an unbeatable foreign rival flooding the market with free light — so that the lamp-and-candle trade, and all its suppliers, can flourish:</p>
+    <blockquote>
+      <p>"We are suffering from the ruinous competition of a foreign rival … none other than the sun. We ask you to be so good as to pass a law requiring the closing of all windows, skylights, shutters, and blinds."</p>
+      <cite>— Bastiat, "The Candlemakers' Petition," <em>Economic Sophisms</em> (1845)</cite>
+    </blockquote>
+    <p>The joke carries the whole argument: every protective tariff is, in miniature, a law against the sun. It enriches one visible producer by quietly taxing every invisible consumer. Behind the wit stood a serious system. In his unfinished <em>Economic Harmonies</em> (1850), Bastiat argued that the voluntary exchanges of a free market harmonize <strong>all legitimate interests</strong> — producer and consumer, capital and labor, nation and nation — with no lasting conflict among them that government need, or should, correct. And in <em>The Law</em> (1850) he gave this its hard political edge, attacking what he called <strong>"legal plunder"</strong>: the state taking from some to give to others, whether by tariff, subsidy, or welfare.</p>
+    <p>This is the harmony doctrine at its most absolute — and it is why our textbook (Hunt &amp; Lautzenheiser) treats Bastiat as the <strong>purest apologist</strong> in the whole tradition: a writer who no longer analyzes conflict so much as deny that any real conflict exists. Marx was blunter, dismissing him as the "most superficial" representative of what he called vulgar economy. The charge is that Bastiat mistook a <em>hope</em> — that free markets harmonize everyone — for a proven law, and then used it to rule reform out of bounds in advance.</p>
+    <div class="verdict">
+      <p><strong>The fair reading:</strong> Bastiat's <em>method</em> (seen/unseen, the consumer's hidden interest) is permanent and correct, and it has saved economics from a thousand make-work fallacies. His <em>conclusion</em> — that the free market needs no correction because it already harmonizes everyone — is where he overreaches. Keep the lens; question the faith. The game is built to let you do exactly that.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="m">Mill · the synthesis</h2>
+    <h3>The most reasonable man in economics</h3>
+    <p>John Stuart Mill was raised to be a thinking machine. His father, James Mill, and Jeremy Bentham (Build 3) drilled him in Greek at three, logic and political economy by his early teens — a utilitarian prodigy built to carry the movement. At twenty he broke down in a famous <strong>mental crisis</strong>, and came out the other side convinced that Bentham's cold arithmetic of pleasure had left out poetry, feeling, and the inner life. His repair was to broaden utilitarianism rather than abandon it: pleasures differ in <strong>quality</strong>, not just quantity.</p>
+    <blockquote class="m">
+      <p>"It is better to be a human being dissatisfied than a pig satisfied; better to be Socrates dissatisfied than a fool satisfied."</p>
+      <cite>— Mill, <em>Utilitarianism</em> (1863), ch. 2</cite>
+    </blockquote>
+    <p>His <em>Principles of Political Economy</em> (1848) became <strong>the</strong> economics textbook of the English-speaking world for nearly fifty years. It is a work of synthesis: Mill took Smith's optimism, Ricardo's rigor, Malthus's warnings, and Say's markets and wove them into one authoritative, balanced statement. For a generation, to learn economics <em>was</em> to learn Mill. That is why what he did next mattered so much — it came stamped with the authority of the discipline's leading voice.</p>
+  </section>
+
+  <section>
+    <h2 class="m">Mill · the crack</h2>
+    <h3>Production is law; distribution is a choice</h3>
+    <p>Here is the single most consequential sentence Mill ever wrote for our course question. In the <em>Principles</em>, he draws a line down the middle of economics:</p>
+    <blockquote class="m">
+      <p>"The laws and conditions of the production of wealth partake of the character of physical truths … It is not so with the <em>Distribution</em> of wealth. That is a matter of human institution solely. The things once there, mankind, individually or collectively, can do with them as they like."</p>
+      <cite>— Mill, <em>Principles of Political Economy</em> (1848), Bk. II, ch. 1</cite>
+    </blockquote>
+    <p>Sit with what this does to the harmony doctrine. For Bastiat, the way the market divides its rewards <em>is itself</em> the harmonious, natural outcome — to touch it is to commit plunder against a law of nature. Mill agrees that <strong>how much</strong> gets produced follows something like natural law: you cannot wish away scarcity, diminishing returns, or the need for capital. But <strong>who gets what</strong> — wages versus profits versus rent, rich versus poor — is not written into nature at all. It is the product of laws, customs, and property rules that people made and people can remake.</p>
+    <p>Once that door is open, everything changes. Distribution becomes a legitimate subject for <strong>reform</strong> and <strong>moral argument</strong> rather than a settled fact to defend. And Mill walked through the door:</p>
+    <ul class="checks">
+      <li><b>Sympathy for socialism</b><span>Later editions grew markedly friendlier to socialist ideas. Mill championed <strong>worker cooperatives</strong> — firms owned by their workers — as a way to change who owns the gains without central planning or destroying productive efficiency.</span></li>
+      <li><b>The "unearned increment"</b><span>Mill proposed taxing the rise in <strong>land values</strong> that owners do nothing to earn — a gain that falls into their laps as society grows around them. Bastiat would call it plunder; Mill saw pure distribution, with no production penalty.</span></li>
+      <li><b>The stationary state, welcomed</b><span>Where Smith and Ricardo dreaded the day growth stops, Mill <strong>looked forward to it</strong> — a settled economy with room for the "Art of Living," fairer shares, and less frantic accumulation. Enough, well divided, beats endless more.</span></li>
+      <li><b>Liberty and reform</b><span><em>On Liberty</em> (1859) and <em>The Subjection of Women</em> (1869) made him a champion of individual freedom and of women's equality — a reformer, not a defender of the given order.</span></li>
+    </ul>
+    <p>Mill never meant to blow up the harmony tradition — he was far too moderate and eclectic for that, and he kept much of the classical machinery intact (he held, then publicly abandoned, the old "wages-fund" theory). But the production/distribution split is a crack that cannot be sealed. It concedes that the market's division of the spoils is a human arrangement open to dispute — which is precisely the terrain on which Marx will plant his flag.</p>
+  </section>
+
+  <section>
+    <h2>The system in one picture</h2>
+    <h3>Harmony absolute vs. harmony divided</h3>
+    <p>Line the two up against the course question and you can see the tradition reach its peak and start to split in the very same decade — both writing in 1848–1850.</p>
+    <table class="ctable">
+      <thead>
+        <tr><th>Question</th><th>Bastiat</th><th>Mill</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Do interests harmonize?</td><td class="hi">Completely — in all honest exchange</td><td class="hm">In production, broadly yes; in distribution, not automatically</td></tr>
+        <tr><td>Is the market's division of wealth natural?</td><td class="hi">Yes — it <em>is</em> the harmony; touching it is plunder</td><td class="hm">No — distribution is "human institution solely"</td></tr>
+        <tr><td>Room for reform?</td><td class="hi">Almost none — the state should step back</td><td class="hm">Large — reform distribution without wrecking production</td></tr>
+        <tr><td>Lasting gift to economics</td><td class="hi">The seen &amp; the unseen (opportunity cost)</td><td class="hm">Production vs. distribution as separate questions</td></tr>
+      </tbody>
+    </table>
+    <p>Bastiat is the tradition's purest "yes." Mill is the first major voice from <em>inside</em> it to answer "yes, but" — and the "but" is the whole future of the argument. The harmony of interests, which Smith glimpsed and Bentham, Say and Senior rebuilt, reaches its most confident statement in Bastiat and its first honest limit in Mill, almost simultaneously.</p>
+  </section>
+
+  <section>
+    <h2 class="m">Where they land on the course question</h2>
+    <h3>The height of harmony, and the first honest doubt</h3>
+    <p>If you are tracking the course's single question across the semester, Build 4 is the turning point. For three builds the pendulum has swung toward <strong>harmony</strong>. Bastiat swings it as far as it will go. Mill is the moment it starts, gently but irreversibly, to swing back.</p>
+    <p><strong>Bastiat's answer:</strong> exchange harmonizes our interests so thoroughly that apparent conflicts are illusions produced by bad economics — by stopping at what is seen. Remove the tariff, the subsidy, the "legal plunder," and the harmony appears. It is a bracing, often correct, and ultimately <em>faith-based</em> answer: harmony is assumed, then defended, rather than demonstrated against its hardest cases.</p>
+    <p><strong>Mill's answer:</strong> yes, markets harmonize the <em>making</em> of wealth — but the <em>sharing</em> of it is a separate question with no natural answer, and therefore a genuine site of conflict and choice. That single concession is what Bastiat's whole project was built to prevent.</p>
+    <div class="verdict m">
+      <p>So Build 4's answer is: <strong>harmony — but only half of it is natural.</strong> Bastiat shows the harmony tradition at full strength and full confidence. Mill, without ever leaving the tradition, hands the critics their sharpest tool: if distribution is a human choice, then the way wealth is shared can be <em>unjust</em>, and arguing about it is not plunder but politics. Marx (Build 5) will take that tool and drive it to the hilt.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>The modern counterpart — and what gets lost</h2>
+    <h3>You use both of them every day</h3>
+    <div class="cards two">
+      <div class="card">
+        <h4>What lines up</h4>
+        <p class="body"><strong>Bastiat</strong> lives in the first thing you learn in economics — <em>opportunity cost</em> — and in every honest warning that a "jobs program" or "buy local" rule has unseen costs borne by someone invisible. <strong>Mill</strong>'s split is the hidden architecture of every modern policy debate: the idea that you can <em>tax and transfer</em> to change who gets what without necessarily shrinking the pie is pure Mill — it is the "equity–efficiency trade-off" of every intro course.</p>
+      </div>
+      <div class="card">
+        <h4>What gets lost</h4>
+        <p class="body">Bastiat's lens can be turned into a reflex that treats <em>all</em> intervention as a broken window, ignoring cases where markets genuinely fail or where the "unseen" cost of doing nothing (pollution, poverty, crises) is the larger one. And Mill's tidy split oversells itself: in reality production and distribution are <em>tangled</em> — how you divide the pie changes incentives and so changes the pie's size. The clean line he drew is more of a blur, as modern economists know well.</p>
+      </div>
+    </div>
+    <p>The deepest modern echo is the argument the two of them opened and never closed: <strong>how much of the market's outcome is a law of nature, and how much is a choice we are making?</strong> Bastiat says almost all nature; Mill says production is nature but distribution is choice. Every debate you will ever hear about taxes, minimum wages, trade, and inequality is, underneath, a fight over where exactly that line falls.</p>
+  </section>
+
+  <section>
+    <h2>The strongest case for each</h2>
+    <h3>Before you file one as a shill and the other as a fence-sitter</h3>
+    <p>Our textbook is hard on Bastiat — "apologist," "superficial" — and it is easy to read Mill as a man who could never make up his mind. Both verdicts are too cheap.</p>
+    <p><strong>For Bastiat:</strong> the seen/unseen method is not propaganda; it is one of the genuinely permanent contributions in the history of the subject, and generations of economists have used it to protect the poor and the invisible consumer from policies that sound generous and quietly rob them. He was also a real liberal who hated slavery and war and the privileges of the powerful. His error was overconfidence, not bad faith — he believed, too quickly, that the freedom that <em>usually</em> helps people would <em>always</em> help them.</p>
+    <p><strong>For Mill:</strong> what looks like indecision is intellectual honesty under pressure. Mill could have defended the comfortable harmony he was raised on; instead he followed the argument to the uncomfortable place it led, conceding that distribution is contestable even though it handed ammunition to the socialists he only half agreed with. That is not weakness. It is the rarest thing in this whole story — a leading insider willing to say where his own tradition stops being true. Between Bastiat's certainty and Marx's certainty, Mill is the one who kept the question open.</p>
+  </section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h2>Sources &amp; notes</h2>
+    <ul>
+      <li>Frédéric Bastiat, <em>Ce qu'on voit et ce qu'on ne voit pas</em> ("That Which Is Seen, and That Which Is Not Seen," 1850) — the bad-economist / good-economist passage and the broken-window parable. <em>Economic Sophisms</em> (1845) for the Candlemakers' Petition. <em>Economic Harmonies</em> (1850) and <em>The Law</em> (1850, "legal plunder").</li>
+      <li>John Stuart Mill, <em>Principles of Political Economy</em> (1848): the production-vs-distribution passage is in Bk. II, ch. 1; cooperatives, the unearned increment, and the (welcomed) stationary state appear in Bk. IV. <em>Utilitarianism</em> (1863) for higher vs. lower pleasures; <em>On Liberty</em> (1859); <em>The Subjection of Women</em> (1869).</li>
+      <li>E.K. Hunt &amp; Mark Lautzenheiser, <em>History of Economic Thought: A Critical Perspective</em>, 3rd ed. — course textbook, on Bastiat as the purest "apologist" of the harmony-of-interests doctrine and on Mill as the eclectic synthesizer whose production/distribution split reopened the question of reform.</li>
+      <li>Marx's "most superficial … representative" jibe at Bastiat is from a footnote in <em>Capital</em>, vol. 1.</li>
+    </ul>
+    <p style="margin-top:16px">Dates: Bastiat 1801–1850; Mill 1806–1873; both key works 1848–1850. Built by Grayson Petty for History of Economic Thought (Dr. Scott Cunningham), Build 4 — Bastiat &amp; Mill. Quotations are given from the standard texts but should be checked word-for-word against the primary sources and the course textbook before you rely on them for a graded quiz or exam.</p>
+    <a class="backlink" href="../">← Back to all builds</a>
+  </div>
+</footer>
+</body>
+</html>
