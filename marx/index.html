@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karl Marx — The Hidden Abode of Production</title>
+<meta name="description" content="Karl Marx turns the classical labor theory of value against the harmony doctrine: the wage form conceals unpaid surplus labor, and market exchange hides a class conflict rather than harmonizing it. Build 5, History of Economic Thought.">
+<style>
+  :root{
+    --bg:#f3efe9;
+    --ink:#1a1715;
+    --muted:#5a524c;
+    --rule:#dcd2c6;
+    --card:#fffdf8;
+    --accent:#9e1f1a;      /* red — Marx, labor, conflict */
+    --accent-soft:#f3e0dc;
+    --link:#a4231c;
+    --cap:#3f4a57;         /* slate — capital */
+    --cap-soft:#e4e7ec;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#120e0d; --ink:#ece5e0; --muted:#a79c94; --rule:#352b28;
+      --card:#1a1512; --accent:#e4675d; --accent-soft:#2c1613;
+      --link:#ec7a70; --cap:#9fb0c2; --cap-soft:#1a2029;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#120e0d; --ink:#ece5e0; --muted:#a79c94; --rule:#352b28;
+    --card:#1a1512; --accent:#e4675d; --accent-soft:#2c1613;
+    --link:#ec7a70; --cap:#9fb0c2; --cap-soft:#1a2029;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:Georgia,"Iowan Old Style","Times New Roman",serif;
+    line-height:1.65; font-size:19px;
+  }
+  .wrap{max-width:720px; margin:0 auto; padding:0 20px}
+  header.masthead{padding:64px 0 40px; border-bottom:1px solid var(--rule)}
+  .kicker{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    text-transform:uppercase; letter-spacing:.14em; font-size:12.5px;
+    color:var(--accent); font-weight:700; margin:0 0 18px;
+  }
+  h1{font-size:40px; line-height:1.12; margin:0 0 10px; font-weight:700; letter-spacing:-0.01em}
+  .dates{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; font-size:14px; color:var(--muted); margin:0 0 22px}
+  .bigq{
+    font-style:italic; font-size:21px; color:var(--ink);
+    border-left:3px solid var(--accent); padding:4px 0 4px 18px; margin:22px 0 0;
+  }
+  .bigq span{display:block; font-style:normal; font-size:14px; color:var(--muted); margin-top:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+  main{padding:8px 0 40px}
+  section{padding:38px 0; border-bottom:1px solid var(--rule)}
+  h2{
+    font-size:13px; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    text-transform:uppercase; letter-spacing:.12em; color:var(--accent); font-weight:700;
+    margin:0 0 6px;
+  }
+  h2.c{color:var(--cap)}
+  h3{font-size:26px; line-height:1.2; margin:0 0 16px; font-weight:700; letter-spacing:-0.01em}
+  p{margin:0 0 18px}
+  a{color:var(--link)}
+  strong{font-weight:700}
+  .lead{font-size:21px}
+  blockquote{
+    margin:26px 0; padding:20px 22px; background:var(--card);
+    border:1px solid var(--rule); border-left:3px solid var(--accent); border-radius:4px;
+    font-size:19px;
+  }
+  blockquote.c{border-left-color:var(--cap)}
+  blockquote p{margin:0 0 8px}
+  blockquote cite{display:block; font-style:normal; font-size:13.5px; color:var(--muted);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+
+  .ctable{width:100%; border-collapse:collapse; margin:22px 0; font-size:16px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; background:var(--card);
+    border:1px solid var(--rule); border-radius:8px; overflow:hidden}
+  .ctable th,.ctable td{padding:11px 13px; border-top:1px solid var(--rule); text-align:left; vertical-align:top}
+  .ctable thead th{background:var(--accent-soft); border-top:0; font-size:12.5px; letter-spacing:.04em}
+  .ctable td:first-child,.ctable th:first-child{font-weight:700}
+  .ctable .hi{color:var(--accent); font-weight:800}
+  .ctable .hc{color:var(--cap); font-weight:800}
+
+  /* the working-day decomposition */
+  .daybar{margin:22px 0; border:1px solid var(--rule); border-radius:10px; overflow:hidden; background:var(--card)}
+  .daybar .track{display:flex; height:46px; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    font-size:12.5px; font-weight:800; color:#fff; text-align:center}
+  .daybar .nec{background:var(--cap); display:flex; align-items:center; justify-content:center; flex:4}
+  .daybar .sur{background:var(--accent); display:flex; align-items:center; justify-content:center; flex:6}
+  .daybar .cap{padding:10px 14px; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    font-size:13.5px; color:var(--muted); border-top:1px solid var(--rule)}
+  .daybar .cap b.n{color:var(--cap)} .daybar .cap b.s{color:var(--accent)}
+
+  .formula{background:var(--card); border:1px solid var(--rule); border-left:3px solid var(--accent);
+    border-radius:8px; padding:16px 20px; margin:22px 0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    font-size:16px}
+  .formula .eq{font-size:19px; font-weight:800; letter-spacing:.01em; margin:0 0 6px}
+  .formula .ex{font-size:14px; color:var(--muted); margin:0}
+
+  .cards{display:grid; gap:14px; margin:22px 0}
+  @media(min-width:560px){.cards.two{grid-template-columns:1fr 1fr}}
+  .card{background:var(--card); border:1px solid var(--rule); border-radius:8px; padding:18px 20px}
+  .card h4{margin:0 0 8px; font-size:18px}
+  .card p{margin:0; font-size:16.5px; color:var(--muted)}
+  .card p.body{color:var(--ink)}
+  ul.checks{list-style:none; padding:0; margin:18px 0}
+  ul.checks li{padding:14px 0; border-top:1px solid var(--rule)}
+  ul.checks li:last-child{border-bottom:1px solid var(--rule)}
+  ul.checks b{display:block; font-size:18px}
+  ul.checks span{font-size:16.5px; color:var(--muted)}
+  .verdict{background:var(--accent-soft); border:1px solid var(--rule); border-radius:8px; padding:22px 24px; margin:22px 0}
+  .verdict.c{background:var(--cap-soft)}
+  .verdict p{margin:0; font-size:18.5px}
+  footer{padding:40px 0 80px; color:var(--muted); font-size:14.5px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+  footer a{color:var(--link)}
+  footer h2{margin-bottom:12px}
+  footer ul{margin:0; padding-left:20px}
+  footer li{margin:0 0 8px}
+  .backlink{display:inline-block; margin-top:14px}
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <p class="kicker">History of Economic Thought · Build 5</p>
+    <h1>Karl Marx: the hidden abode of production</h1>
+    <p class="dates">Karl Marx 1818–1883 · <em>Manifesto</em> 1848 · <em>Capital</em>, vol. I 1867</p>
+    <p class="bigq">Does market exchange harmonize our interests, or conceal a conflict between them?
+      <span>For four builds the pendulum swung toward <strong>harmony</strong> — until Mill (Build 4) conceded that how wealth is <em>shared</em> is a human choice, not a law of nature. Marx takes that crack and drives a wedge into it. His answer is the hardest "conceal" in the whole course: the free, equal exchange you see in the marketplace — a wage freely offered, freely accepted — is a surface that <strong>hides</strong> a relation of extraction underneath. The harmony is real on the surface and a lie below it. To see the conflict, Marx says, you must leave the noisy market and follow capitalist and worker through a door marked <em>"No admittance except on business"</em> — into the hidden abode of production.</span>
+    </p>
+    <p style="margin:22px 0 0"><a href="game/" style="display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-weight:700;font-size:15px;padding:12px 22px;border-radius:8px">⚙ Play the game: The Working Day →</a></p>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <section>
+    <h2>Who he is</h2>
+    <h3>Not an outsider to this course — its sharpest insider</h3>
+    <p class="lead">It is tempting to file Marx as the revolutionary who rejected economics. The opposite is true: he is the most rigorous student the classical school ever produced, and he beats it using its own tools.</p>
+    <p>Marx took the <strong>labor theory of value</strong> he inherited from Smith and especially <strong>Ricardo</strong> (Build 2) — the idea that the value of a commodity is governed by the labor required to produce it — and followed it to a conclusion the classicals never dared reach. If labor is the source of value, he asked, then where does <strong>profit</strong> come from? Every exchange in a competitive market is supposed to trade equal value for equal value. So how does the capitalist, buying and selling at fair prices, end each cycle with <em>more</em> value than he started with? Marx's answer is the engine of everything that follows, and it is why Hunt &amp; Lautzenheiser place him at the center of the critical tradition, not off to its side.</p>
+    <p>He wrote as an exile — expelled from Germany, France, and Belgium, settling in London, often in poverty, reading in the British Museum while Engels covered his rent. The <em>Communist Manifesto</em> (1848, with Friedrich Engels) is the famous pamphlet; <em>Das Kapital</em>, volume I (1867) is the thousand-page analytical core. This build is about the analysis, not the slogans.</p>
+  </section>
+
+  <section>
+    <h2>The move that unlocks everything</h2>
+    <h3>Labor-power is a commodity — and a strange one</h3>
+    <p>Here is the single distinction that makes Marx's whole system work. The worker does not sell his <em>labor</em>. He sells his <strong>labor-power</strong> — his capacity to work for a day. And like any commodity, labor-power has a value: the cost of producing and reproducing it, i.e. the food, housing, and training needed to keep a worker alive and able to return tomorrow. Call that the <strong>subsistence wage</strong>.</p>
+    <p>Now the twist. The capitalist pays the <em>full, fair</em> value of labor-power — the subsistence wage. No cheating, no haggling below the market rate. But labor-power has a peculiar use: when you set it to work, it can <strong>create more value than it costs</strong>. Suppose a worker needs the equivalent of six hours of labor to cover his own daily subsistence. The capitalist has bought the whole day — and keeps him working ten, twelve, fourteen hours. The extra hours are worked, but not paid for.</p>
+    <blockquote>
+      <p>"The value of labour-power, and the value which that labour-power creates in the labour-process, are two entirely different magnitudes; and this difference … was what the capitalist had in view."</p>
+      <cite>— Marx, <em>Capital</em>, vol. I, ch. 7</cite>
+    </blockquote>
+    <p>That gap — between what labor-power <em>costs</em> and what it <em>creates</em> — is <strong>surplus value</strong>. It is not a swindle in the market. Every transaction was at full value. The surplus is produced in the factory and it comes from <strong>unpaid labor time</strong>. This is the thing the wage contract conceals: "a fair day's wage" quietly contains hours of work the worker is never paid for.</p>
+  </section>
+
+  <section>
+    <h2>The working day, split in two</h2>
+    <h3>Necessary labor and surplus labor</h3>
+    <p>Marx divides every working day into two parts. In the first part — <strong>necessary labor</strong> — the worker produces value equal to his own wage. If the day stopped there, the exchange really would be the harmonious, equal swap the classicals imagined. But the day does not stop there. In the second part — <strong>surplus labor</strong> — the worker produces value that the capitalist keeps. The length of the working day is therefore not a technical fact but a <em>battleground</em>: every hour added past necessary labor is pure surplus.</p>
+    <div class="daybar">
+      <div class="track">
+        <div class="nec">NECESSARY LABOR — pays the wage</div>
+        <div class="sur">SURPLUS LABOR — the capitalist keeps it</div>
+      </div>
+      <div class="cap">A 10-hour day where 4 hours cover subsistence: <b class="n">4 hrs paid</b> to the worker, <b class="s">6 hrs of unpaid surplus labor</b>. The <strong>rate of exploitation</strong> is surplus ÷ necessary = 6 / 4 = <strong>150%</strong>.</div>
+    </div>
+    <p>From here Marx builds his ledger of capital. Every commodity's value is made of three parts:</p>
+    <div class="formula">
+      <p class="eq">value = c + v + s</p>
+      <p class="ex"><strong>c</strong> = constant capital (machines, materials — their value just passes through). <strong>v</strong> = variable capital (the wage, the value of labor-power). <strong>s</strong> = surplus value (unpaid labor). Only living labor adds new value; the rate of exploitation is s/v, and the rate of profit is s/(c+v).</p>
+    </div>
+    <p>Notice what this does to the harmony story. For Bastiat (Build 4), profit, wages, and rent were the harmonious shares of cooperating partners. For Marx, profit is not a reward for a service — it is <em>surplus labor rendered invisible by the wage form</em>. The partners are not cooperating; one is living off the unpaid hours of the other, and the market's fair prices are exactly what hide it.</p>
+  </section>
+
+  <section>
+    <h2>Why the market conceals it</h2>
+    <h3>Follow them into the hidden abode</h3>
+    <p>This is the passage that answers the course question most directly. In the marketplace, Marx says, everything looks free, equal, and mutually beneficial — Bentham's and Bastiat's world exactly. To find the conflict you have to <em>leave</em> that world:</p>
+    <blockquote>
+      <p>"Let us therefore … leave this noisy sphere, where everything takes place on the surface and in view of all men, and follow them into the hidden abode of production, on whose threshold there stares us in the face: <em>'No admittance except on business.'</em>"</p>
+      <cite>— Marx, <em>Capital</em>, vol. I, ch. 6</cite>
+    </blockquote>
+    <p>On the surface — the labor market — a worker and an employer meet as equals and strike a voluntary bargain. That is the harmony the whole tradition had been describing. But follow them through the factory gate and the equality evaporates: one party owns the means of production and the other owns only his hands, must work or starve, and hands over surplus labor as the price of being allowed to work at all. The exchange was not a lie. It was a <strong>disguise</strong>. That is the precise sense of "conceal" in our course question — not that no exchange happens, but that a fair-looking exchange sits on top of an unequal relation and hides it from view.</p>
+    <p>Marx has a name for this general trick of the market — <strong>commodity fetishism</strong>. Under capitalism, relations <em>between people</em> (who works for whom, who commands whose labor) present themselves as relations <em>between things</em> (prices, goods, wages). The social conflict is still there; it just wears the mask of an exchange of objects.</p>
+    <blockquote>
+      <p>"It is a definite social relation between men, that assumes, in their eyes, the fantastic form of a relation between things."</p>
+      <cite>— Marx, <em>Capital</em>, vol. I, ch. 1, §4 (commodity fetishism)</cite>
+    </blockquote>
+  </section>
+
+  <section>
+    <h2>The system in motion</h2>
+    <h3>Why capitalism cannot sit still</h3>
+    <p>Surplus value is not the end of the story; it is the fuel. The capitalist does not pocket the surplus and relax — competition forces him to plow it back in: <strong>accumulate, accumulate.</strong> That drive produces the dynamics Marx is famous for, and it is why his capitalism is a <em>moving</em>, crisis-prone system rather than Bastiat's placid harmony.</p>
+    <ul class="checks">
+      <li><b>The reserve army of labor</b><span>Machines replace workers; the unemployed pile up. This "reserve army" keeps wages pinned near subsistence — there is always someone hungry enough to take the job — which is how the system holds the rate of exploitation up.</span></li>
+      <li><b>The drive to lengthen and intensify the day</b><span>Since surplus comes from unpaid hours, capital always presses to extend the working day or speed up the line. The <strong>Factory Acts</strong> — legal limits on the working day — were, for Marx, the first organized sign that the conflict was real and had to be fought in the open.</span></li>
+      <li><b>The tendency of the rate of profit to fall</b><span>As firms substitute machines (c) for workers (v) to compete, the base that actually produces surplus shrinks relative to total capital, so the rate of profit tends to sag — pushing capital toward ever more extraction, concentration, and instability.</span></li>
+      <li><b>Crises of overproduction</b><span>Hold wages down to raise surplus, and workers cannot buy back what they produce. The warehouses fill, the market gluts, the system convulses — a crisis caused not by scarcity but by <em>too much</em>, the opposite of every earlier economist's fear.</span></li>
+    </ul>
+    <p>The attached game is built around the first two of these. You run the factory, set the working day and the wage, watch surplus accumulate — and discover that the very choices that maximize your surplus are the ones that corner the system into revolt, regulation, and crisis. The contradiction is not added on; it falls out of the arithmetic.</p>
+  </section>
+
+  <section>
+    <h2>Before the factory: alienation</h2>
+    <h3>The human cost underneath the ledger</h3>
+    <p>The young Marx, in the <em>Economic and Philosophic Manuscripts</em> (1844), described the same system from the inside of the worker's experience — <strong>alienation</strong>. Under wage labor the worker is estranged from the product he makes (it belongs to another), from the act of working (it is a means to a wage, not an expression of himself), from his fellow workers (turned into competitors), and from his own human nature. The mature economics of <em>Capital</em> gives this its machinery, but the moral charge never leaves: the ledger of c + v + s is, underneath, a ledger of human life spent on someone else's account.</p>
+  </section>
+
+  <section>
+    <h2>History has a motor</h2>
+    <h3>Class struggle, not harmony, is the engine</h3>
+    <p>Marx generalizes all of this into a theory of history — <strong>historical materialism</strong>. The way a society produces its livelihood (its "mode of production") shapes its politics, law, and ideas; and because every mode of production so far has divided people into a class that owns and a class that works, history moves by the friction between them.</p>
+    <blockquote>
+      <p>"The history of all hitherto existing society is the history of class struggles."</p>
+      <cite>— Marx &amp; Engels, <em>The Communist Manifesto</em> (1848), opening line of Part I</cite>
+    </blockquote>
+    <p>Set this against the course's running theme and the contrast is total. Smith saw an invisible hand coordinating self-interest into general benefit. Bentham and Say and Bastiat turned that into a doctrine of pervasive harmony. Marx says the coordinating force of history is not harmony but <strong>conflict</strong> — and that the harmony doctrine is itself a weapon in that conflict, a story the winning class tells to make an unequal arrangement look natural and fair. The <em>Manifesto</em> ends by telling the losing side to stop believing it: <em>"The proletarians have nothing to lose but their chains."</em></p>
+  </section>
+
+  <section>
+    <h2 class="c">Where he lands on the course question</h2>
+    <h3>The hardest "conceal" in the course</h3>
+    <p>If Bastiat is the tradition's purest "harmonizes" and Mill the first careful "yes, but," Marx is the unqualified <strong>"conceals."</strong> His claim is not merely that markets <em>sometimes</em> produce conflict; it is that the central, defining transaction of capitalism — the wage bargain — is <em>built to look like harmony while functioning as extraction.</em> The freedom and equality are genuine on the surface of the market and absent in the hidden abode of production, and the first exists partly to obscure the second.</p>
+    <div class="verdict c">
+      <p>So Build 5's answer is: <strong>market exchange conceals a conflict — and the concealment is the point.</strong> Marx accepts everything the classicals built (labor value, competition, fair exchange) and shows it can all be true at once <em>and</em> add up to a system living off unpaid labor. You do not have to agree with his politics to feel the force of the question he leaves on the table: when we call the market's outcome "harmonious," are we describing it, or defending it? Build 6 — the marginalists — is, in large part, the discipline's answer to Marx: a brand-new theory of value designed, among other things, to make the question of exploitation unaskable.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>The strongest case — and the strongest reply</h2>
+    <h3>Before you canonize him or dismiss him</h3>
+    <p><strong>For Marx:</strong> no one before him had so clearly seen capitalism as a <em>dynamic, historical</em> system rather than a natural end-state — its restlessness, its tendency toward concentration and recurring crisis, its power to revolutionize production while grinding down the people who run it. Much of that description has aged remarkably well, and even sharp critics borrow his questions about power, class, and who captures the gains from growth.</p>
+    <p><strong>The strongest reply</strong> comes on two fronts, and it is honest to state both. First, the <em>analytical</em> one that Build 6 delivers: if value does not come from labor at all but from <strong>marginal utility</strong> — the usefulness of the last unit to a buyer — then "surplus value as unpaid labor" loses its foundation, because there is no labor-value being skimmed. Second, the <em>historical</em> one: wages in industrial economies rose far above subsistence rather than collapsing toward it, and the immiseration Marx forecast did not arrive as predicted. Marx's framework is powerful and internally consistent, but it rests on a theory of value that the very next generation of economists would discard. Hold both: he asks the deepest question about harmony versus conflict in the whole course, and he answers it with tools his successors chose to put down.</p>
+  </section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h2>Sources &amp; notes</h2>
+    <ul>
+      <li>Karl Marx, <em>Capital</em> (<em>Das Kapital</em>), vol. I (1867). Labor-power vs. labor and the "two different magnitudes" passage: ch. 7. The "hidden abode of production / No admittance except on business" passage: ch. 6. Commodity fetishism ("a definite social relation … fantastic form of a relation between things"): ch. 1, §4. The working day, necessary vs. surplus labor, and the Factory Acts: chs. 7–10. Constant/variable capital and the rate of surplus value: chs. 8–9.</li>
+      <li>Karl Marx &amp; Friedrich Engels, <em>The Communist Manifesto</em> (1848): "The history of all hitherto existing society is the history of class struggles" opens Part I; "nothing to lose but their chains" is near the close.</li>
+      <li>Karl Marx, <em>Economic and Philosophic Manuscripts of 1844</em> — the four forms of alienation of labor.</li>
+      <li>E.K. Hunt &amp; Mark Lautzenheiser, <em>History of Economic Thought: A Critical Perspective</em>, 3rd ed. — course textbook, on Marx's use of the Ricardian labor theory of value to derive surplus value and exploitation, and on his analysis of capitalism's internal contradictions (accumulation, the reserve army, the falling rate of profit, crises).</li>
+      <li>Rate of exploitation s/v, rate of profit s/(c+v), and organic composition of capital c/v are Marx's own ratios; the numerical day in the diagram and in the game is illustrative, not a historical measurement.</li>
+    </ul>
+    <p style="margin-top:16px">Dates: Marx 1818–1883; <em>Manifesto</em> 1848; <em>Capital</em> vol. I 1867 (German; English translation 1887). Built by Grayson Petty for History of Economic Thought (Dr. Scott Cunningham), Build 5 — Karl Marx. Quotations are given from the standard texts but should be checked word-for-word against the primary sources and the course textbook before you rely on them for a graded quiz or exam.</p>
+    <a class="backlink" href="../">← Back to all builds</a>
+  </div>
+</footer>
+</body>
+</html>

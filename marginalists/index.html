@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Marginalists — Value at the Margin, and the Answer to Marx</title>
+<meta name="description" content="Jevons, Menger and Walras overturn the labor theory of value in the 1870s: value comes not from embodied labor but from marginal utility. The diamond-water paradox, 'bygones are bygones,' marginal productivity, and how the Marginal Revolution quietly answered Marx by making exploitation unaskable. Build 6, History of Economic Thought.">
+<style>
+  :root{
+    --bg:#eef1f4;
+    --ink:#151a1f;
+    --muted:#4f5862;
+    --rule:#cfd6de;
+    --card:#ffffff;
+    --accent:#1f5f8b;      /* blue — the marginal revolution, the new science */
+    --accent-soft:#dfebf3;
+    --link:#1f6ea3;
+    --util:#b07a16;        /* gold — utility, the margin */
+    --util-soft:#f6ecd4;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#0c1014; --ink:#e7ecf1; --muted:#9aa6b2; --rule:#242d36;
+      --card:#121820; --accent:#5aa7d8; --accent-soft:#132431;
+      --link:#6fb6e4; --util:#e3b85c; --util-soft:#2a2210;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0c1014; --ink:#e7ecf1; --muted:#9aa6b2; --rule:#242d36;
+    --card:#121820; --accent:#5aa7d8; --accent-soft:#132431;
+    --link:#6fb6e4; --util:#e3b85c; --util-soft:#2a2210;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:Georgia,"Iowan Old Style","Times New Roman",serif;
+    line-height:1.65; font-size:19px;
+  }
+  .wrap{max-width:720px; margin:0 auto; padding:0 20px}
+  header.masthead{padding:64px 0 40px; border-bottom:1px solid var(--rule)}
+  .kicker{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    text-transform:uppercase; letter-spacing:.14em; font-size:12.5px;
+    color:var(--accent); font-weight:700; margin:0 0 18px;
+  }
+  h1{font-size:40px; line-height:1.12; margin:0 0 10px; font-weight:700; letter-spacing:-0.01em}
+  .dates{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; font-size:14px; color:var(--muted); margin:0 0 22px}
+  .bigq{
+    font-style:italic; font-size:21px; color:var(--ink);
+    border-left:3px solid var(--accent); padding:4px 0 4px 18px; margin:22px 0 0;
+  }
+  .bigq span{display:block; font-style:normal; font-size:14px; color:var(--muted); margin-top:8px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+  main{padding:8px 0 40px}
+  section{padding:38px 0; border-bottom:1px solid var(--rule)}
+  h2{
+    font-size:13px; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    text-transform:uppercase; letter-spacing:.12em; color:var(--accent); font-weight:700;
+    margin:0 0 6px;
+  }
+  h2.u{color:var(--util)}
+  h3{font-size:26px; line-height:1.2; margin:0 0 16px; font-weight:700; letter-spacing:-0.01em}
+  p{margin:0 0 18px}
+  a{color:var(--link)}
+  strong{font-weight:700}
+  .lead{font-size:21px}
+  blockquote{
+    margin:26px 0; padding:20px 22px; background:var(--card);
+    border:1px solid var(--rule); border-left:3px solid var(--accent); border-radius:4px;
+    font-size:19px;
+  }
+  blockquote.u{border-left-color:var(--util)}
+  blockquote p{margin:0 0 8px}
+  blockquote cite{display:block; font-style:normal; font-size:13.5px; color:var(--muted);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+
+  /* three founders */
+  .trio{display:grid; gap:14px; grid-template-columns:1fr; margin:24px 0 6px}
+  @media(min-width:620px){.trio{grid-template-columns:1fr 1fr 1fr}}
+  .who{background:var(--card); border:1px solid var(--rule); border-radius:12px; padding:16px 18px 15px;
+    border-top:3px solid var(--accent)}
+  .who .nm{font-size:19px; font-weight:700; line-height:1.15}
+  .who .yr{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; font-size:12px; color:var(--muted); margin:2px 0 9px}
+  .who .one{font-size:14.5px; color:var(--muted); margin:0}
+  .who .one b{color:var(--ink)}
+
+  .ctable{width:100%; border-collapse:collapse; margin:22px 0; font-size:16px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; background:var(--card);
+    border:1px solid var(--rule); border-radius:8px; overflow:hidden}
+  .ctable th,.ctable td{padding:11px 13px; border-top:1px solid var(--rule); text-align:left; vertical-align:top}
+  .ctable thead th{background:var(--accent-soft); border-top:0; font-size:12.5px; letter-spacing:.04em}
+  .ctable td:first-child,.ctable th:first-child{font-weight:700}
+  .ctable .hi{color:var(--accent); font-weight:800}
+  .ctable .hu{color:var(--util); font-weight:800}
+
+  /* diamond-water split */
+  .su{display:grid; gap:0; grid-template-columns:1fr; margin:22px 0; border:1px solid var(--rule);
+    border-radius:10px; overflow:hidden; background:var(--card)}
+  @media(min-width:560px){.su{grid-template-columns:1fr 1fr}}
+  .su .half{padding:16px 18px}
+  .su .water{border-bottom:1px solid var(--rule)}
+  @media(min-width:560px){.su .water{border-bottom:0; border-right:1px solid var(--rule)}}
+  .su .lbl{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; font-size:11px; font-weight:800;
+    letter-spacing:.1em; text-transform:uppercase; margin:0 0 7px}
+  .su .water .lbl{color:var(--accent)}
+  .su .diamond{background:var(--util-soft)}
+  .su .diamond .lbl{color:var(--util)}
+  .su p{font-size:15.5px; margin:0 0 8px; color:var(--ink)}
+  .su p:last-child{margin:0}
+  .su .mu{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; font-size:12.5px; color:var(--muted)}
+
+  .cards{display:grid; gap:14px; margin:22px 0}
+  @media(min-width:560px){.cards.two{grid-template-columns:1fr 1fr}}
+  .card{background:var(--card); border:1px solid var(--rule); border-radius:8px; padding:18px 20px}
+  .card h4{margin:0 0 8px; font-size:18px}
+  .card p{margin:0; font-size:16.5px; color:var(--muted)}
+  .card p.body{color:var(--ink)}
+  ul.checks{list-style:none; padding:0; margin:18px 0}
+  ul.checks li{padding:14px 0; border-top:1px solid var(--rule)}
+  ul.checks li:last-child{border-bottom:1px solid var(--rule)}
+  ul.checks b{display:block; font-size:18px}
+  ul.checks span{font-size:16.5px; color:var(--muted)}
+  .verdict{background:var(--accent-soft); border:1px solid var(--rule); border-radius:8px; padding:22px 24px; margin:22px 0}
+  .verdict.u{background:var(--util-soft)}
+  .verdict p{margin:0; font-size:18.5px}
+  footer{padding:40px 0 80px; color:var(--muted); font-size:14.5px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+  footer a{color:var(--link)}
+  footer h2{margin-bottom:12px}
+  footer ul{margin:0; padding-left:20px}
+  footer li{margin:0 0 8px}
+  .backlink{display:inline-block; margin-top:14px}
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <p class="kicker">History of Economic Thought · Build 6</p>
+    <h1>The Marginalists: value at the margin — and the answer to Marx</h1>
+    <p class="dates">Jevons · Menger · Walras · the Marginal Revolution, c. 1871–1874</p>
+    <p class="bigq">Does market exchange harmonize our interests, or conceal a conflict between them?
+      <span>Build 5 left the pendulum all the way over on <strong>conflict</strong>: Marx used the classical labor theory of value to argue that profit is unpaid labor, and that the fair-looking wage conceals extraction. Within four years of nobody-reading <em>Capital</em>, three economists in three countries — working separately — pulled the floor out from under that argument. Their move was not political. It was a new answer to the oldest question in the subject: <em>what gives a thing its value?</em> Their answer — <strong>not the labor sunk into it, but its usefulness at the margin</strong> — swings the pendulum back toward harmony, rebuilds economics as we still teach it, and, almost as a side effect, makes Marx's question about exploitation impossible to even phrase.</span>
+    </p>
+    <p style="margin:22px 0 0"><a href="game/" style="display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-weight:700;font-size:15px;padding:12px 22px;border-radius:8px">💠 Play the game: Labour or the Margin? →</a></p>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <section>
+    <h2>Three men, one idea, almost the same year</h2>
+    <h3>The strangest coincidence in the history of the subject</h3>
+    <p class="lead">Between 1871 and 1874, three economists who had never read each other independently arrived at the same insight. That near-simultaneity is why historians call it a <strong>revolution</strong> rather than a discovery.</p>
+    <div class="trio">
+      <div class="who">
+        <div class="nm">W. S. Jevons</div>
+        <div class="yr">1835–1882 · England</div>
+        <p class="one"><em>The Theory of Political Economy</em> (1871). Brought mathematics and "final degree of utility" to value; coined the clean break with the labor theory. <b>"Bygones are bygones."</b></p>
+      </div>
+      <div class="who">
+        <div class="nm">Carl Menger</div>
+        <div class="yr">1840–1921 · Austria</div>
+        <p class="one"><em>Principles of Economics</em> (1871). Value is wholly <b>subjective</b>: a thing is worth what it does for the person wanting it. Founder of the <b>Austrian school</b> that later runs through Mises and Hayek.</p>
+      </div>
+      <div class="who">
+        <div class="nm">Léon Walras</div>
+        <div class="yr">1834–1910 · France/Switzerland</div>
+        <p class="one"><em>Elements of Pure Economics</em> (1874). Turned marginal utility into a model of <b>general equilibrium</b> — all markets clearing at once, the mathematical skeleton of modern theory.</p>
+      </div>
+    </div>
+    <p>They differ in temperament — Jevons the mathematician, Menger the verbal theorist of human wants, Walras the system-builder — but the core is one idea. And it is the idea that ends the <strong>classical</strong> era (Smith → Ricardo → Mill → Marx) and begins the <strong>neoclassical</strong> one we still live in.</p>
+  </section>
+
+  <section>
+    <h2>The one idea</h2>
+    <h3>Value comes from the margin, not from the past</h3>
+    <p>Every economist from Smith to Marx located value in <strong>cost of production</strong>, and ultimately in <strong>labor</strong>: a thing is worth, roughly, the work embodied in it. The marginalists reversed the arrow. Value does not flow <em>out of</em> the effort behind a good; it flows <em>back from</em> how useful the good is to someone, right now — and specifically from the usefulness of the <strong>last unit</strong>, the one at the margin.</p>
+    <p>Two pieces make this work:</p>
+    <ul class="checks">
+      <li><b>Value is subjective and forward-looking</b><span>A good is worth what it will do for the person who wants it — the satisfaction (<em>utility</em>) it will bring. What it cost to make is irrelevant to that. Menger put human wants, not labor hours, at the base of the whole science.</span></li>
+      <li><b>Utility diminishes at the margin</b><span>The <em>first</em> glass of water when you are parched is worth almost anything; the <em>tenth</em>, poured on an already-soaked lawn, is worth nothing. What governs price is not the total usefulness of water but the usefulness of the <strong>marginal</strong> glass — and that falls as you have more.</span></li>
+    </ul>
+    <p>Jevons drew the sharpest corollary, and it is the cleanest refutation of the labor theory ever written in one line: the work you already poured into something is a sunk cost that cannot vote on its present value.</p>
+    <blockquote>
+      <p>"Labour once spent has no influence on the future value of any article: it is gone and lost for ever. In commerce bygones are forever bygones."</p>
+      <cite>— W. S. Jevons, <em>The Theory of Political Economy</em> (1871)</cite>
+    </blockquote>
+    <p>If that is right, then a thing made with enormous labor that nobody wants (mud pies, a hand-forged buggy-whip in the age of cars) is worth <em>nothing</em>, and a thing made with almost no labor that happens to be scarce and desired (a diamond you stumble on, a sketch an artist dashes off) can be worth a fortune. The attached game is nothing but a parade of such cases — each one a place where the labor theory and the margin give opposite answers, and the market sides with the margin every time.</p>
+  </section>
+
+  <section>
+    <h2 class="u">The paradox they dissolved</h2>
+    <h3>Diamonds and water</h3>
+    <p>Adam Smith himself had posed the puzzle a century earlier and failed to solve it: nothing is more <em>useful</em> than water, yet it is nearly free; a diamond is almost <em>useless</em>, yet it commands a fortune. For the classical school this was an embarrassment — a sign that usefulness and value come apart. Marginal utility explains it in a single stroke by splitting <strong>total</strong> utility from <strong>marginal</strong> utility.</p>
+    <div class="su">
+      <div class="half water">
+        <p class="lbl">💧 Water</p>
+        <p><strong>Total</strong> utility: immense — you die without it.</p>
+        <p class="mu"><strong>Marginal</strong> utility: tiny. It is so abundant that the <em>last</em> glass you consume is nearly worthless — so its price is nearly zero.</p>
+      </div>
+      <div class="half diamond">
+        <p class="lbl">💠 Diamonds</p>
+        <p><strong>Total</strong> utility: slight — ornament, not survival.</p>
+        <p class="mu"><strong>Marginal</strong> utility: enormous. They are so scarce that each additional stone is highly prized — so its price is very high.</p>
+      </div>
+    </div>
+    <blockquote>
+      <p>"Nothing is more useful than water: but it will purchase scarce any thing … A diamond, on the contrary, has scarce any value in use; but a very great quantity of other goods may frequently be had in exchange for it."</p>
+      <cite>— Adam Smith, <em>Wealth of Nations</em> (1776) — the paradox the marginalists finally answered</cite>
+    </blockquote>
+    <p>The resolution is total: price tracks <strong>marginal</strong> utility, which depends on scarcity, not <strong>total</strong> utility and not labor. Water is cheap because it is plentiful, not because it is easy to fetch; diamonds are dear because they are rare, not because they are hard to dig. Value lives at the margin.</p>
+  </section>
+
+  <section>
+    <h2>Why this is the answer to Marx</h2>
+    <h3>You cannot skim a value that was never there</h3>
+    <p>Here is the quiet revolution underneath the technical one. Marx's entire case rests on the <strong>labor theory of value</strong>: because labor is the source of value, the worker creates more value than he is paid, and the capitalist pockets the difference as surplus value. Pull out the first premise and the whole structure loses its footing.</p>
+    <p>The marginalists pulled it out. If a good's value comes from its <strong>marginal utility to buyers</strong> — not from the labor inside it — then there is no reservoir of "labor-value" for the capitalist to skim. Wages, profits, and rents are simply the prices of labor, capital, and land, and like all prices they are set at the margin by supply and demand. The question "is the worker paid the full value he creates?" doesn't get answered <em>no</em>; it stops being a well-formed question, because "the value the worker creates" is no longer a thing the theory recognizes.</p>
+    <p>This was completed on the distribution side by the American economist <strong>John Bates Clark</strong>, whose <em>marginal productivity theory of distribution</em> (1899) said each factor of production is paid exactly what its <em>last unit</em> adds to output — its marginal product. Workers get the marginal product of labor; capital gets the marginal product of capital; and so on. Distribution, which Mill had declared "a matter of human institution solely" and Marx had called theft, becomes once again a <strong>natural outcome</strong> — and, in Clark's hands, a just one:</p>
+    <blockquote class="u">
+      <p>"What a social class gets is, under natural law, what it contributes to the general output of industry."</p>
+      <cite>— J. B. Clark, <em>The Distribution of Wealth</em> (1899)</cite>
+    </blockquote>
+    <p>Read that against Marx's hidden abode and you can feel the pendulum snap back. Where Marx said the wage <em>conceals</em> unpaid labor, Clark says the wage <em>reveals</em> exactly what labor is worth — its marginal product, no more and no less. The conflict dissolves into a set of mutually beneficial exchanges at the margin, each party getting precisely what it adds. Harmony, restored on new foundations.</p>
+  </section>
+
+  <section>
+    <h2>Where it lands on the course question</h2>
+    <h3>Harmony rebuilt — but notice what was assumed to rebuild it</h3>
+    <p>So the marginalists answer the course question with a resounding <strong>harmonize</strong>. Every trade happens because both sides expect to gain; prices are not imposed by power but discovered at the margin where willing buyers meet willing sellers; and even the division of the product among wages, profit, and rent turns out to be each factor quietly receiving its own contribution. There is no exploiter and no exploited — only individuals maximizing utility and meeting in markets that clear.</p>
+    <p>Our textbook, Hunt &amp; Lautzenheiser, admires the analytical power and distrusts the politics of exactly this move. Their critical reading: marginalism achieves its harmony partly by <em>choosing what to look at</em>. By starting from the isolated individual and his subjective wants, it abstracts away the things Marx insisted were decisive — class, power, the ownership of the means of production, the fact that the worker bargains from need and the owner from strength. A theory that begins by assuming away unequal power will, unsurprisingly, discover that exchange is fair.</p>
+    <div class="verdict u">
+      <p>So Build 6's answer is: <strong>harmony — on purpose, and at a price.</strong> The marginal revolution is genuinely one of the great intellectual achievements in the subject: it solved the diamond-water paradox, grounded demand, and built the toolkit of modern microeconomics. It also re-naturalized distribution and retired the language of exploitation — not by refuting Marx point-by-point, but by rewriting the theory of value so that his point could no longer be stated. Whether that is a <em>solution</em> to the conflict Marx found, or a very elegant way of <em>not looking at it</em>, is the question the course leaves you holding.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>The honest both-sides</h2>
+    <h3>Cost and utility are two blades of one scissors</h3>
+    <p>It would be a mistake to leave this thinking the marginalists simply "won" and the classicals were simply "wrong." The great synthesizer <strong>Alfred Marshall</strong> (<em>Principles of Economics</em>, 1890) made the fair settlement a few years later: asking whether value is governed by cost (the classical answer) or by utility (the marginal answer), he said, is like asking whether the top or the bottom blade of a pair of scissors does the cutting. <strong>Supply</strong> (rooted in cost of production) and <strong>demand</strong> (rooted in marginal utility) together determine price. The marginalists had supplied the blade the classicals were missing, not thrown the old blade away.</p>
+    <p>For your exam, hold both of these at once, because the course question cuts right through the middle:</p>
+    <div class="cards two">
+      <div class="card">
+        <h4>What the margin gets right</h4>
+        <p class="body">Value really is forward-looking and contextual. Sunk labor does not confer worth; scarcity and desire do. Prices really are discovered at the margin, and the diamond-water paradox really is dissolved. This is permanent, and you use it every time you reason about opportunity cost, demand, or "what's it worth to you?"</p>
+      </div>
+      <div class="card">
+        <h4>What the margin leaves out</h4>
+        <p class="body">By making the individual and his wants the whole story, it can write power and class out of the picture before the analysis begins. Calling the wage "labor's marginal product" is true inside the model and silent about whether the bargain behind it was between equals. The harmony it finds may be real — or may be built into its starting assumptions.</p>
+      </div>
+    </div>
+    <p>That tension is the fitting last word for the whole semester. For six builds you have watched the pendulum swing: Smith's cautious optimism, the confident harmony of Bentham, Say and Bastiat, Mill's first honest doubt, Marx's thunderous "conceal," and now the marginalists' elegant return to "harmonize" — each one a different answer to the single question of whether the market reconciles us or sets us against each other. The marginalists didn't end that argument. They gave it a new and more powerful language, and handed it to you.</p>
+  </section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h2>Sources &amp; notes</h2>
+    <ul>
+      <li>W. Stanley Jevons, <em>The Theory of Political Economy</em> (1871): the "final degree of utility," value from utility rather than labor, and "labour once spent has no influence … bygones are forever bygones."</li>
+      <li>Carl Menger, <em>Grundsätze der Volkswirtschaftslehre</em> (<em>Principles of Economics</em>, 1871): the subjective theory of value and the founding of the Austrian school.</li>
+      <li>Léon Walras, <em>Éléments d'économie politique pure</em> (<em>Elements of Pure Economics</em>, 1874): marginal utility ("rareté") and general-equilibrium theory.</li>
+      <li>Adam Smith, <em>Wealth of Nations</em> (1776), Bk. I, ch. 4 — the diamond-water (value-in-use vs. value-in-exchange) paradox the marginalists resolved.</li>
+      <li>John Bates Clark, <em>The Distribution of Wealth</em> (1899) — the marginal productivity theory of distribution and the "what a social class gets … is what it contributes" ethic.</li>
+      <li>Alfred Marshall, <em>Principles of Economics</em> (1890) — the "blades of the scissors" synthesis of supply (cost) and demand (utility).</li>
+      <li>E.K. Hunt &amp; Mark Lautzenheiser, <em>History of Economic Thought: A Critical Perspective</em>, 3rd ed. — course textbook, on the Marginal Revolution as the transition from classical to neoclassical economics and on its critical reading as a utility-based theory that re-naturalizes distribution and abstracts from class and power.</li>
+    </ul>
+    <p style="margin-top:16px">Dates: Jevons 1835–1882; Menger 1840–1921; Walras 1834–1910; founding works 1871–1874; Clark's distribution theory 1899; Marshall's <em>Principles</em> 1890. Built by Grayson Petty for History of Economic Thought (Dr. Scott Cunningham), Build 6 — the marginalists. Quotations are given from the standard texts but should be checked word-for-word against the primary sources and the course textbook before you rely on them for a graded quiz or exam.</p>
+    <a class="backlink" href="../">← Back to all builds</a>
+  </div>
+</footer>
+</body>
+</html>

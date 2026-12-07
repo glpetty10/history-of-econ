@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Labour or the Margin? — The Marginalists</title>
+<meta name="description" content="Price nine goods and watch the labor theory of value fail where marginal utility succeeds: mud pies, desert water, a found diamond, a Picasso sketch. A playable model of the Marginal Revolution's answer to Marx. Build 6, History of Economic Thought.">
+<style>
+  :root{
+    --bg:#0a0f16; --panel:#121b26; --panel2:#0e151e; --ink:#e8eef4; --muted:#93a3b4;
+    --rule:#223141; --accent:#5aa7d8; --accent2:#3d87ba;
+    --good:#67d6a0; --bad:#ff6f7a; --gold:#e3b85c;
+    --precious:#e3b85c; --everyday:#5aa7d8; --worthless:#8794a2;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(120% 80% at 50% -10%, #142232 0%, var(--bg) 60%);
+    color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.5;
+    min-height:100vh}
+  .wrap{max-width:920px;margin:0 auto;padding:0 16px}
+  header{padding:26px 0 10px}
+  .kick{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  h1{font-family:Georgia,serif;font-size:30px;margin:6px 0 2px;letter-spacing:-.01em}
+  h1 .b{color:var(--gold)}
+  .tag{color:var(--muted);font-size:14px;margin:0;max-width:82ch}
+  .tag a{color:var(--accent);text-decoration:none}
+  .tag b{color:var(--ink)}
+
+  .scores{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 8px}
+  @media(min-width:640px){.scores{grid-template-columns:1fr 1fr auto}}
+  .sc{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:13px 15px}
+  .sc .l{font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .sc .v{font-family:Georgia,serif;font-size:28px;margin-top:2px;line-height:1}
+  .sc.you .v{color:var(--accent)}
+  .sc.lab .v{color:var(--bad)}
+  .sc .sub{font-size:11px;color:var(--muted);margin-top:4px}
+  .sessionchip{display:flex;flex-direction:column;justify-content:center;background:linear-gradient(180deg,#152536,#0c131c);
+    border:1px solid var(--rule);border-radius:12px;padding:13px 18px;text-align:center;min-width:120px}
+  .sessionchip .dd{font-family:Georgia,serif;font-size:19px;font-weight:700}
+  .sessionchip .q{font-size:11px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-top:3px}
+
+  .target{font-size:11.5px;color:var(--muted);margin:2px 2px 8px;letter-spacing:.02em}
+  .target b{color:var(--ink)}
+
+  .reform{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--rule);
+    border-radius:14px;padding:18px 18px 16px;margin:10px 0 14px}
+  .reform .rno{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .reform h2{font-family:Georgia,serif;font-size:23px;margin:4px 0 10px;letter-spacing:-.01em}
+
+  .laborbadge{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;
+    border:1px solid var(--rule);border-radius:20px;padding:5px 12px;margin:0 0 12px;color:var(--muted)}
+  .laborbadge .dots{letter-spacing:2px}
+  .laborbadge .hi{color:var(--ink)}
+
+  .scenario{border:1px solid var(--rule);border-left:3px solid var(--accent);border-radius:9px;
+    padding:13px 15px;margin:0 0 14px;background:#0f1a25}
+  .scenario p{margin:0;font-size:15.5px;color:var(--ink)}
+
+  .guess{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:0 0 8px}
+  .opts{display:flex;gap:9px;flex-wrap:wrap}
+  .opt{font:inherit;font-weight:800;font-size:14px;padding:11px 18px;border-radius:10px;border:1px solid var(--rule);
+    background:#0e1824;color:var(--ink);cursor:pointer;transition:.12s;display:flex;flex-direction:column;align-items:center;gap:2px}
+  .opt small{font-weight:600;font-size:10.5px;color:var(--muted)}
+  .opt:hover{border-color:var(--accent);transform:translateY(-1px)}
+  .opt:disabled{cursor:default;opacity:.5}
+  .opt:disabled:hover{transform:none;border-color:var(--rule)}
+
+  /* reveal */
+  .reveal{border-radius:11px;padding:15px 16px;margin:14px 0 2px;display:none;background:#0f1a25;border:1px solid var(--rule)}
+  .reveal.show{display:block;animation:rise .35s ease}
+  @keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .reveal .truth{font-family:Georgia,serif;font-size:19px;margin:0 0 8px}
+  .reveal .truth .tier{font-weight:800}
+  .tier.precious{color:var(--precious)} .tier.everyday{color:var(--everyday)} .tier.worthless{color:var(--worthless)}
+  .reveal .scoreline{font-size:13.5px;margin:0 0 6px}
+  .reveal .scoreline .ok{color:var(--good);font-weight:800} .reveal .scoreline .no{color:var(--bad);font-weight:800}
+  .reveal .labrow{font-size:13.5px;margin:0 0 10px;color:var(--muted)}
+  .reveal .labrow b.wrong{color:var(--bad)} .reveal .labrow b.right{color:var(--good)}
+  .reveal .les{font-size:14px;color:var(--ink);border-top:1px solid var(--rule);padding-top:10px;margin:0}
+  .reveal .les b{color:var(--gold)}
+
+  .actions{display:flex;gap:10px;margin:14px 0 2px;flex-wrap:wrap;align-items:center}
+  .btn{font:inherit;font-weight:800;font-size:14.5px;padding:12px 22px;border-radius:10px;border:1px solid var(--rule);
+    background:transparent;color:var(--muted);cursor:pointer}
+  .btn.next{border-color:var(--accent);color:#07131d;background:var(--accent)}
+  .btn.next:hover{filter:brightness(1.08)}
+  .btn.ghost{color:var(--muted)}
+  .hint{font-size:12px;color:var(--muted);margin-left:2px}
+
+  .log{background:var(--panel2);border:1px solid var(--rule);border-radius:12px;padding:4px 14px;max-height:320px;overflow:auto;margin-top:14px}
+  .ent{padding:12px 0;border-top:1px solid var(--rule);font-size:14px}
+  .ent:first-child{border-top:0}
+  .ent .hd{font-family:Menlo,monospace;font-size:11.5px;color:var(--gold);letter-spacing:.02em}
+  .ent .ver{margin-top:4px}
+  .ent .final{border-radius:8px;padding:13px;margin-top:7px;font-size:14.5px}
+  .ent .final.win{background:linear-gradient(90deg,rgba(103,214,160,.16),transparent)}
+  .ent .final.mid{background:linear-gradient(90deg,rgba(227,184,92,.16),transparent)}
+  .ent .final.lose{background:linear-gradient(90deg,rgba(255,111,122,.15),transparent)}
+
+  details.map{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:2px 16px;margin:18px 0}
+  details.map summary{cursor:pointer;font-weight:700;padding:12px 0;font-size:14px;color:var(--accent)}
+  details.map table{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:12px}
+  details.map td{padding:7px 8px;border-top:1px solid var(--rule);vertical-align:top}
+  details.map td:first-child{white-space:nowrap;font-weight:700}
+  footer{padding:14px 0 60px;color:var(--muted);font-size:12.5px}
+  footer a{color:var(--accent)}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="kick">History of Economic Thought · Build 6 · playable</p>
+    <h1>Labour or the <span class="b">Margin?</span></h1>
+    <p class="tag">💠 You are a merchant. Nine goods cross your table. For each you are told how much <b>labor</b> went into it and the situation it's in. Marx's labour theory says value tracks the hours of work inside a thing. The marginalists say value tracks its <b>usefulness at the margin</b> — scarcity and desire, here and now. <b>Predict what the market will actually pay</b>, and watch which theory keeps getting it right. &nbsp;·&nbsp; <a href="../">Read the explainer →</a></p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="scores">
+    <div class="sc you">
+      <div class="l">💠 Your marginalist eye</div>
+      <div class="v" id="youV">0 / 0</div>
+      <div class="sub">times you correctly read the market's real value</div>
+    </div>
+    <div class="sc lab">
+      <div class="l">⚒ Labour theory score</div>
+      <div class="v" id="labV">0 / 0</div>
+      <div class="sub">times "value = labor hours" would have priced it right</div>
+    </div>
+    <div class="sessionchip">
+      <div class="dd" id="sess">Good 1</div>
+      <div class="q" id="sessN">of 9</div>
+    </div>
+  </div>
+  <p class="target">🎯 Read 7 of 9 goods correctly to show you think at the margin — then see how often Marx's ruler misfired against yours.</p>
+
+  <div class="reform" id="reform"><!-- filled by JS --></div>
+
+  <div class="actions" id="actions" style="display:none">
+    <button class="btn next" id="next">Next good →</button>
+    <button class="btn ghost" id="reset" style="margin-left:auto">↺ New round</button>
+  </div>
+  <p class="hint" id="hint">Weigh the labor against the usefulness at the margin, then pick what the market will pay.</p>
+
+  <div class="log" id="log"></div>
+
+  <details class="map">
+    <summary>What each piece really means (say this in your breakout room)</summary>
+    <table>
+      <tr><td>Labour theory of value</td><td>Smith → Ricardo → <b>Marx</b>: a thing is worth the labor embodied in it. The game's "Labour theory score" prices each good purely by its labor badge.</td></tr>
+      <tr><td>Marginal utility</td><td>Jevons, Menger, Walras: a thing is worth its usefulness <b>at the margin</b> — how much the <em>next</em> unit satisfies a want, which depends on scarcity and desire, not on past effort.</td></tr>
+      <tr><td>Mud pies / buggy whip</td><td>Loads of labor, no want (or the want is gone). Labour theory says "precious," the market says "worthless." <b>"Bygones are bygones"</b> — sunk labor can't confer value.</td></tr>
+      <tr><td>Desert water vs. river water</td><td>The <em>same</em> good. Scarcity flips its marginal utility from near-zero to priceless. Value isn't in the thing or its labor — it's at the margin, in context.</td></tr>
+      <tr><td>Found diamond / Picasso sketch</td><td>Almost no labor, enormous value. Scarce and desired = high marginal utility, whatever the effort.</td></tr>
+      <tr><td>The tailored coat</td><td>The honest case: labor-heavy <em>and</em> scarce/wanted, so both theories agree. This is why the labour theory looked right for a century — labor often correlates with value, but utility is what governs.</td></tr>
+      <tr><td>The 500th souvenir mug</td><td>Diminishing marginal utility of quantity: flood the market and the last unit is worth nothing (an echo of Marx's own crisis of overproduction in Build 5).</td></tr>
+      <tr><td>The twist</td><td>Pull out the labour theory and Marx's "surplus value" has no floor to stand on. The same lens that prices a diamond so neatly also makes the question "is the worker paid his full value?" impossible to ask.</td></tr>
+    </table>
+  </details>
+
+</main>
+
+<footer class="wrap">
+  A learning model of the Marginal Revolution (Jevons, Menger, Walras, c. 1871–74): marginal utility, the diamond-water paradox, and "bygones are bygones." The goods are illustrative scenarios, not price data — the contest between the two theories of value is the lesson.
+  &nbsp;·&nbsp; <a href="../">Explainer</a> · <a href="../../">All builds</a>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  // tier values: worthless < everyday < precious
+  // labourTier derived from labor: low->worthless, med->everyday, high->precious
+  var DECK = [
+    { title:"A batch of mud pies — a full day's hard labor",
+      labor:"high",
+      scene:"A worker spends ten hours lovingly shaping mud into pies. Real sweat, real skill, a whole day gone into them. Nobody, anywhere, wants a mud pie.",
+      truth:"worthless",
+      les:"Labor without a want produces no value at all. Effort is necessary for some goods, but it is never sufficient — the want has to be there first. <b>This is the single cleanest refutation of the labour theory.</b>" },
+
+    { title:"A bucket of water — dipped from the river at your feet",
+      labor:"low",
+      scene:"You are standing beside a wide, clean river. It takes ten seconds to fill a bucket. Water is vital — you'd die without it — but here it is everywhere.",
+      truth:"everyday",
+      les:"Water's <em>total</em> utility is immense, yet its <em>marginal</em> utility is tiny because it's abundant — so it's nearly free. Value tracks the margin, not total usefulness and not labor. <b>Half of the diamond-water paradox.</b>" },
+
+    { title:"The last canteen of water — three days into the desert",
+      labor:"low",
+      scene:"The very same water, the same trivial labor to have scooped it. But now you are dying of thirst in the dunes, and this is the only canteen for fifty miles.",
+      truth:"precious",
+      les:"Identical good, identical labor — yet now it's priceless. Scarcity sent its <b>marginal utility</b> through the roof. Value is contextual and lives at the margin; it is not baked into the object. <b>This is why Marx's ruler can't measure it.</b>" },
+
+    { title:"A diamond — you spot it lying on the ground and pick it up",
+      labor:"low",
+      scene:"No mining, no cutting, no years of toil. You bent down and picked it up. It is flawless, rare, and the world aches to own it.",
+      truth:"precious",
+      les:"Almost zero labor, enormous value — the other half of the diamond-water paradox. Scarce and intensely desired means sky-high marginal utility, whatever the effort behind it." },
+
+    { title:"A hand-forged buggy whip — 20 hours of master craft — in 1925",
+      labor:"high",
+      scene:"A brilliant whip, twenty hours of a master's work, the finest made. The year is 1925 and the roads are full of automobiles. No one drives a buggy anymore.",
+      truth:"worthless",
+      les:"<b>“Bygones are forever bygones.”</b> The sunk labor can't reach into the present to create value once the want has vanished. The whip is worth what it does for a buyer today — nothing." },
+
+    { title:"A sketch Picasso dashes off on a napkin in two minutes",
+      labor:"low",
+      scene:"A couple of minutes, a few strokes of a pen. Trivial labor by any stopwatch. But it is a genuine Picasso, one of a kind, and collectors will fight over it.",
+      truth:"precious",
+      les:"Two minutes of labor, a fortune of value. Scarcity (one of a kind) plus desire sets the price. The labour theory can't explain art, antiques, or brands — the margin can." },
+
+    { title:"A single loaf of bread — during a famine",
+      labor:"medium",
+      scene:"An ordinary loaf, an ordinary few hours to bake. But the city is starving, and this is one of the last loaves for miles.",
+      truth:"precious",
+      les:"The same loaf is cheap in a full market and priceless in a famine. The labor didn't change; the <b>marginal utility</b> did, because the loaf now stands between someone and starvation. Scarcity governs." },
+
+    { title:"A finely tailored wool coat — skilled, in demand, mid-winter",
+      labor:"high",
+      scene:"Many hours of a skilled tailor's work went into this coat. It's also genuinely scarce, beautifully made, and everyone wants a warm coat as winter sets in.",
+      truth:"precious",
+      les:"The honest case: here labor-heavy <em>and</em> scarce-and-wanted line up, so <b>both theories agree.</b> This overlap is exactly why the labour theory looked right for a century. Labor often correlates with value — but utility is what actually governs, and the other eight goods prove it." },
+
+    { title:"The 500th identical souvenir mug — the warehouse is already full",
+      labor:"medium",
+      scene:"A perfectly good mug, the same few minutes of labor as all the others. But you already have 499 unsold, the gift shop is glutted, and no one's buying.",
+      truth:"worthless",
+      les:"<b>Diminishing marginal utility of quantity:</b> pile up enough identical units and the last one is worth nothing, however much labor each took. A glut drives marginal value to zero — an echo of Marx's own crisis of overproduction from Build 5." }
+  ];
+
+  var TIER = { worthless:0, everyday:1, precious:2 };
+  var TIERLABEL = { worthless:"Worthless", everyday:"Everyday / cheap", precious:"Precious" };
+  var LABOR_TO_TIER = { low:"worthless", medium:"everyday", high:"precious" };
+  var LABOR_DOTS = { low:"● ○ ○", medium:"● ● ○", high:"● ● ●" };
+  var LABOR_WORD = { low:"Low labor", medium:"Moderate labor", high:"High labor" };
+  var TARGET = 7;
+
+  var state;
+
+  function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;} return a; }
+
+  function reset(){
+    state = { order:shuffle(DECK), i:0, revealed:false, you:0, lab:0, answered:0, over:false };
+    document.getElementById('log').innerHTML='';
+    logEnt('💠 The stall opens',
+      'Nine goods, one question each: what will the market really pay? Weigh the labor you’re shown against the usefulness at the margin, then predict.',
+      null, null);
+    render();
+  }
+
+  function render(){
+    document.getElementById('youV').textContent = state.you+' / '+state.answered;
+    document.getElementById('labV').textContent = state.lab+' / '+state.answered;
+    var reformEl=document.getElementById('reform');
+    var actions=document.getElementById('actions'), nextBtn=document.getElementById('next');
+    var hint=document.getElementById('hint');
+
+    if(state.over || state.i>=state.order.length){
+      reformEl.innerHTML='<div class="rno">Stall closed</div><h2>All nine goods are priced.</h2>'+
+        '<p style="color:var(--muted);margin:0">Read the verdict in the ledger below, then open a new round to try a fresh order.</p>';
+      actions.style.display='none'; hint.style.display='none';
+      document.getElementById('sess').textContent='Final'; document.getElementById('sessN').textContent='';
+      return;
+    }
+
+    hint.style.display='';
+    document.getElementById('sess').textContent='Good '+(state.i+1);
+    document.getElementById('sessN').textContent='of '+state.order.length;
+
+    var g = state.order[state.i];
+
+    var optsHtml = ['worthless','everyday','precious'].map(function(t){
+      var icon = t==='precious'?'💠':(t==='everyday'?'🪙':'🗑');
+      return '<button class="opt" data-tier="'+t+'"'+(state.revealed?' disabled':'')+'>'+icon+' '+
+        (t==='worthless'?'Worthless':(t==='everyday'?'Everyday':'Precious'))+
+        '<small>'+(t==='worthless'?'next to nothing':(t==='everyday'?'a modest price':'a fortune'))+'</small></button>';
+    }).join('');
+
+    var revealHtml='';
+    if(state.revealed){
+      var labTier = LABOR_TO_TIER[g.labor];
+      var labRight = (labTier===g.truth);
+      var youRight = (state.pick===g.truth);
+      revealHtml =
+        '<div class="reveal show">'+
+          '<p class="truth">The market pays: <span class="tier '+g.truth+'">'+TIERLABEL[g.truth]+'</span></p>'+
+          '<p class="scoreline">Your read: '+(youRight?'<span class="ok">correct ✓</span>':'<span class="no">missed ✗</span>')+
+            ' &nbsp;(you said '+TIERLABEL[state.pick].replace(' / cheap','')+')</p>'+
+          '<p class="labrow">Labour theory (value = labor) would price this '+LABOR_WORD[g.labor].toLowerCase()+' good as '+
+            '“'+TIERLABEL[labTier].replace(' / cheap','')+'” — '+
+            (labRight?'<b class="right">right this time</b>':'<b class="wrong">wrong</b>')+'.</p>'+
+          '<p class="les">'+g.les+'</p>'+
+        '</div>';
+    }
+
+    reformEl.innerHTML =
+      '<div class="rno">Good '+(state.i+1)+' on the table</div>'+
+      '<h2>'+g.title+'</h2>'+
+      '<div class="laborbadge"><span>⚒ Labor in it:</span> <span class="dots hi">'+LABOR_DOTS[g.labor]+'</span> <span class="hi">'+LABOR_WORD[g.labor]+'</span></div>'+
+      '<div class="scenario"><p>'+g.scene+'</p></div>'+
+      (state.revealed?'':'<p class="guess">What will the market actually pay?</p>')+
+      '<div class="opts">'+optsHtml+'</div>'+
+      revealHtml;
+
+    Array.prototype.forEach.call(reformEl.querySelectorAll('[data-tier]'), function(b){
+      b.addEventListener('click', function(){ guess(b.getAttribute('data-tier')); });
+    });
+
+    actions.style.display = state.revealed ? 'flex' : 'none';
+    nextBtn.textContent = (state.i===state.order.length-1) ? 'See the verdict →' : 'Next good →';
+    hint.textContent = state.revealed
+      ? 'Notice whether the labour theory and your marginal read agreed or split.'
+      : 'Weigh the labor against the usefulness at the margin, then pick what the market will pay.';
+  }
+
+  function guess(tier){
+    if(state.revealed) return;
+    var g = state.order[state.i];
+    state.pick = tier;
+    state.revealed = true;
+    state.answered++;
+    if(tier===g.truth) state.you++;
+    if(LABOR_TO_TIER[g.labor]===g.truth) state.lab++;
+
+    logEnt('Good '+(state.i+1)+': '+g.title,
+      'Market: '+TIERLABEL[g.truth]+'. You said '+TIERLABEL[tier].replace(' / cheap','')+' — '+(tier===g.truth?'correct.':'missed.')+
+      ' Labour theory: '+(LABOR_TO_TIER[g.labor]===g.truth?'also right.':'wrong.'),
+      g.les, null);
+    render();
+  }
+
+  function next(){
+    if(!state.revealed) return;
+    state.i++;
+    state.revealed=false;
+    state.pick=null;
+    if(state.i>=state.order.length){ finish(); }
+    render();
+  }
+
+  function finish(){
+    state.over=true;
+    var you=state.you, labWrong = state.answered - state.lab, n=state.order.length;
+    var cls, msg;
+
+    if(you>=8){
+      cls='win';
+      msg='💠 <b>You think at the margin.</b> '+you+' of '+n+' read correctly — and the labour theory misfired on '+labWrong+' of '+n+'. That gap <em>is</em> the Marginal Revolution: value isn’t the labor sunk into a thing, it’s the thing’s usefulness at the margin, here and now. And here is the quiet consequence — once value no longer comes from labor, Marx’s “surplus value” has no floor to stand on. The very lens that prices a diamond so cleanly also makes the question “is the worker paid the full value he creates?” impossible to even ask. Harmony, rebuilt — by changing what the word “value” means.';
+    } else if(you>=TARGET){
+      cls='mid';
+      msg='🪙 <b>The margin is clicking into place.</b> '+you+' of '+n+' correct, while the labour theory got only '+(n-labWrong)+' of '+n+' right. You’re reading scarcity and desire, not just counting hours. Push further and notice the deeper move: the marginalists didn’t <em>disprove</em> Marx so much as rewrite the theory of value underneath him, so that “unpaid labor” stopped being a measurable thing. That’s how a revolution in economics answers a political one.';
+    } else if(you>=4){
+      cls='mid';
+      msg='⚒ <b>Still reaching for Marx’s ruler.</b> '+you+' of '+n+' correct — you kept pricing goods by the labor in them, and the market kept disagreeing (the labour theory itself missed '+labWrong+' of '+n+'). Try again with one rule: ignore the sweat already spent and ask only “how badly does someone want the <em>next</em> one, and how scarce is it?” That question is the whole of marginal utility.';
+    } else {
+      cls='lose';
+      msg='🗑 <b>The labour theory led you astray.</b> Only '+you+' of '+n+' correct. You judged value by effort — the mud pies and the buggy whip looked valuable, the found diamond and the Picasso looked cheap — and the market said the opposite nearly every time (labour theory missed '+labWrong+' of '+n+'). Start again and price from the margin: scarcity and desire for the next unit, never the hours in the last one.';
+    }
+
+    logEnt('💠 THE STALL IS CLOSED',
+      'Your marginalist eye: '+you+' / '+n+' · Labour theory: '+(n-labWrong)+' / '+n,
+      null, {cls:cls, msg:msg});
+    render();
+  }
+
+  function logEnt(hd, ver, les, final){
+    var log=document.getElementById('log');
+    var d=document.createElement('div'); d.className='ent';
+    d.innerHTML='<div class="hd">'+hd+'</div>'
+      +(ver?'<div class="ver">'+ver+'</div>':'')
+      +(les?'<div class="les" style="color:var(--muted);font-size:12.5px;margin-top:4px">'+les+'</div>':'')
+      +(final?'<div class="final '+final.cls+'">'+final.msg+'</div>':'');
+    log.insertBefore(d, log.firstChild);
+  }
+
+  document.getElementById('next').addEventListener('click', next);
+  document.getElementById('reset').addEventListener('click', reset);
+  reset();
+})();
+</script>
+</body>
+</html>

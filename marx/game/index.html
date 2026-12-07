@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Working Day — Karl Marx</title>
+<meta name="description" content="Run a factory the way Marx analyzed it: set the working day and the wage, open the hidden abode of production to see necessary vs. surplus labor, and watch the drive to accumulate corner the system into strikes, Factory Acts, and crises of overproduction. Build 5, History of Economic Thought.">
+<style>
+  :root{
+    --bg:#140b0a; --panel:#1f1210; --panel2:#180d0b; --ink:#f0e7e3; --muted:#b19a92;
+    --rule:#3a2420; --accent:#e4675d; --accent2:#c1413a;
+    --good:#6fd79a; --bad:#ff6f7a; --gold:#ffcf6b;
+    --cap:#8fb0d6; --sur:#e4675d; --nec:#8fb0d6;
+    --vit:#6fd79a; --ten:#ffb15a;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(120% 80% at 50% -10%, #2a1512 0%, var(--bg) 60%);
+    color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.5;
+    min-height:100vh}
+  .wrap{max-width:940px;margin:0 auto;padding:0 16px}
+  header{padding:26px 0 10px}
+  .kick{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  h1{font-family:Georgia,serif;font-size:30px;margin:6px 0 2px;letter-spacing:-.01em}
+  h1 .b{color:var(--cap)}
+  .tag{color:var(--muted);font-size:14px;margin:0;max-width:82ch}
+  .tag a{color:var(--accent);text-decoration:none}
+  .tag b{color:var(--ink)}
+
+  /* score meters */
+  .scores{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 8px}
+  @media(min-width:720px){.scores{grid-template-columns:1.2fr 1fr 1fr auto}}
+  .sc{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:13px 15px}
+  .sc .l{font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .sc .v{font-family:Georgia,serif;font-size:26px;margin-top:2px;line-height:1}
+  .sc.cap .v{color:var(--cap)}
+  .sc.vit .v{color:var(--vit)}
+  .sc.ten .v{color:var(--ten)}
+  .sc .sub{font-size:10.5px;color:var(--muted);margin-top:4px;line-height:1.35}
+  .bar{height:7px;border-radius:5px;background:#2a1a17;overflow:hidden;margin-top:9px}
+  .bar > i{display:block;height:100%;border-radius:5px;transition:width .5s,background .3s}
+  .sessionchip{display:flex;flex-direction:column;justify-content:center;background:linear-gradient(180deg,#241310,#160c0a);
+    border:1px solid var(--rule);border-radius:12px;padding:13px 18px;text-align:center;min-width:104px}
+  .sessionchip .dd{font-family:Georgia,serif;font-size:19px;font-weight:700}
+  .sessionchip .q{font-size:11px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-top:3px}
+
+  .target{font-size:11.5px;color:var(--muted);margin:2px 2px 8px;letter-spacing:.02em}
+  .target b{color:var(--ink)} .target .race{color:var(--gold)}
+
+  /* control card */
+  .reform{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--rule);
+    border-radius:14px;padding:18px 18px 16px;margin:10px 0 14px}
+  .reform .rno{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .reform h2{font-family:Georgia,serif;font-size:22px;margin:4px 0 12px;letter-spacing:-.01em}
+  .ctl{margin:0 0 14px}
+  .ctl .cl{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:7px}
+  .opts{display:flex;gap:8px;flex-wrap:wrap}
+  .opt{font:inherit;font-weight:700;font-size:13.5px;padding:9px 14px;border-radius:9px;border:1px solid var(--rule);
+    background:#1a0f0d;color:var(--muted);cursor:pointer;transition:.12s}
+  .opt small{display:block;font-weight:600;font-size:10.5px;opacity:.8;margin-top:1px}
+  .opt:hover{border-color:var(--accent)}
+  .opt.sel{background:var(--accent);color:#1a0b09;border-color:var(--accent)}
+  .opt.sel.capclr{background:var(--cap);color:#0c1420}
+  .opt:disabled{opacity:.3;cursor:not-allowed}
+  .opt:disabled:hover{border-color:var(--rule)}
+
+  /* hidden abode */
+  .abode{border:1px dashed var(--rule);border-radius:11px;padding:14px 15px;margin:4px 0 12px;background:#170d0b}
+  .abode .surface{font-size:14px;color:var(--muted)}
+  .abode .surface b{color:var(--ink)}
+  .reveal-wrap{margin-top:12px}
+  .btn.open{border-color:var(--cap);color:var(--cap);background:transparent}
+  .btn.open:hover{background:rgba(143,176,214,.12)}
+  .hidden{display:none}
+  .ledger-day{animation:rise .35s ease}
+  @keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .daytrack{display:flex;height:40px;border-radius:8px;overflow:hidden;margin:4px 0 8px;font-size:11.5px;font-weight:800;color:#120807;text-align:center}
+  .daytrack .nn{background:var(--nec);display:flex;align-items:center;justify-content:center}
+  .daytrack .ss{background:var(--sur);display:flex;align-items:center;justify-content:center;color:#1a0b09}
+  .abode .reveal-note{font-size:13px;color:var(--ink);margin:6px 0 0}
+  .abode .reveal-note .hl{color:var(--sur);font-weight:800}
+  .abode .expl{font-size:12.5px;color:var(--muted);margin-top:6px}
+  .abode .expl b{color:var(--gold)}
+
+  .actions{display:flex;gap:10px;margin:8px 0 2px;flex-wrap:wrap;align-items:center}
+  .btn{font:inherit;font-weight:800;font-size:14.5px;padding:12px 22px;border-radius:10px;border:1px solid var(--rule);
+    background:transparent;color:var(--muted);cursor:pointer}
+  .btn.run{border-color:var(--accent);color:#1a0b09;background:var(--accent)}
+  .btn.run:hover{filter:brightness(1.08)}
+  .btn.run:disabled{opacity:.4;cursor:not-allowed;filter:none}
+  .btn.ghost{color:var(--muted)}
+  .hint{font-size:12px;color:var(--muted);margin-left:2px}
+
+  /* log */
+  .log{background:var(--panel2);border:1px solid var(--rule);border-radius:12px;padding:4px 14px;max-height:360px;overflow:auto;margin-top:14px}
+  .ent{padding:12px 0;border-top:1px solid var(--rule);font-size:14px}
+  .ent:first-child{border-top:0}
+  .ent .hd{font-family:Menlo,monospace;font-size:11.5px;color:var(--gold);letter-spacing:.02em}
+  .ent .ver{margin-top:4px}
+  .ent .les{color:var(--muted);font-size:12.5px;margin-top:4px}
+  .ent .evt{color:var(--accent);font-weight:700;font-size:13px;margin-top:5px}
+  .ent .final{border-radius:8px;padding:13px;margin-top:7px;font-size:14.5px}
+  .ent .final.win{background:linear-gradient(90deg,rgba(111,215,154,.16),transparent)}
+  .ent .final.mid{background:linear-gradient(90deg,rgba(255,177,90,.16),transparent)}
+  .ent .final.lose{background:linear-gradient(90deg,rgba(255,111,122,.15),transparent)}
+
+  details.map{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:2px 16px;margin:18px 0}
+  details.map summary{cursor:pointer;font-weight:700;padding:12px 0;font-size:14px;color:var(--accent)}
+  details.map table{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:12px}
+  details.map td{padding:7px 8px;border-top:1px solid var(--rule);vertical-align:top}
+  details.map td:first-child{white-space:nowrap;font-weight:700}
+  footer{padding:14px 0 60px;color:var(--muted);font-size:12.5px}
+  footer a{color:var(--accent)}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="kick">History of Economic Thought · Build 5 · playable</p>
+    <h1>The Working <span class="b">Day</span></h1>
+    <p class="tag">⚙ Manchester, the 1800s. You own a factory. Each year you set two things — the <b>length of the working day</b> and the <b>wage</b> — then open the <b>hidden abode of production</b> to see what the wage conceals: how much of the day the worker is paid for, and how much he works for free. Competition forces you to <b>accumulate</b>. But the harder you extract, the closer you drive the system to the contradictions Marx predicted. &nbsp;·&nbsp; <a href="../">Read the explainer →</a></p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- SCORES -->
+  <div class="scores">
+    <div class="sc cap">
+      <div class="l">🏦 Capital accumulated</div>
+      <div class="v" id="capV">£0</div>
+      <div class="sub">surplus value piled up — the number capitalism drives you to raise</div>
+    </div>
+    <div class="sc vit">
+      <div class="l">🫀 Worker condition</div>
+      <div class="v" id="vitV">70</div>
+      <div class="sub">long days &amp; low wages wear it down; hits 0 and the workforce is used up</div>
+      <div class="bar"><i id="vitBar" style="width:70%;background:var(--vit)"></i></div>
+    </div>
+    <div class="sc ten">
+      <div class="l">🔥 Class tension</div>
+      <div class="v" id="tenV">20</div>
+      <div class="sub">rises with exploitation; forces Factory Acts, strikes, revolution</div>
+      <div class="bar"><i id="tenBar" style="width:20%;background:var(--ten)"></i></div>
+    </div>
+    <div class="sessionchip">
+      <div class="dd" id="sess">Year 1</div>
+      <div class="q" id="sessN">of 8</div>
+    </div>
+  </div>
+  <p class="target">🏁 <span class="race">Competition benchmark:</span> reach <b>£12,000</b> by the end of Year 3 and <b>£30,000</b> by Year 6, or rivals buy you out. &nbsp; Survive all 8 years — and see <em>how</em> the fortune was made.</p>
+
+  <!-- CONTROL CARD -->
+  <div class="reform" id="reform"><!-- filled by JS --></div>
+
+  <div class="actions" id="actions">
+    <button class="btn run" id="run" disabled>⚙ Run the year</button>
+    <button class="btn ghost" id="reset" style="margin-left:auto">↺ New factory</button>
+  </div>
+  <p class="hint" id="hint">Pick a working day and a wage, then open the hidden abode before you run the year.</p>
+
+  <!-- LOG -->
+  <div class="log" id="log"></div>
+
+  <!-- MAP -->
+  <details class="map">
+    <summary>What each piece really means (say this in your breakout room)</summary>
+    <table>
+      <tr><td>The working day</td><td>Split into <b>necessary labor</b> (hours that produce value equal to the wage) and <b>surplus labor</b> (the rest — worked but unpaid). Lengthening the day adds pure surplus.</td></tr>
+      <tr><td>The hidden abode</td><td>Marx's point: in the market the wage looks like a fair, equal exchange. Only inside production can you see the unpaid hours. The "Open the hidden abode" button <b>is</b> that reveal.</td></tr>
+      <tr><td>Capital</td><td>Accumulated surplus value: <b>s = labor-value created − wage</b>, piled up year after year. Competition won't let you stop raising it.</td></tr>
+      <tr><td>Worker condition</td><td>The human limit. Long days and starvation wages grind it down; it is the body behind the ledger (Marx's "alienation," made physical).</td></tr>
+      <tr><td>Class tension &amp; the Factory Act</td><td>High exploitation breeds organized resistance. Push it and the state caps your working day by law — the conflict forced into the open.</td></tr>
+      <tr><td>Strike</td><td>Tension too high and the workers down tools: a year's surplus is lost. The reserve army of the unemployed usually holds wages down — until it doesn't.</td></tr>
+      <tr><td>Crisis of overproduction</td><td>Pay below a living wage too long and workers can't buy back what they make. The warehouses glut and the market crashes — a crisis of <em>too much</em>, destroying capital.</td></tr>
+      <tr><td>The twist</td><td>Play the ruthless accumulator and you'll trigger revolt, regulation, or a glut. Play soft and competition buys you out. The needle may not be threadable — the contradictions are built into the arithmetic.</td></tr>
+    </table>
+  </details>
+
+</main>
+
+<footer class="wrap">
+  A learning model of Marx's analysis in <em>Capital</em>, vol. I (1867): labor-power vs. labor, necessary and surplus labor, the rate of exploitation s/v, and the contradictions of accumulation (the reserve army, the Factory Acts, crises of overproduction). The city, the years, and the numbers are illustrative, not a historical tally — the structure is the lesson.
+  &nbsp;·&nbsp; <a href="../">Explainer</a> · <a href="../../">All builds</a>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  var VPH = 10;           // value each labor-hour creates (£)
+  var WORKERS = 100;      // workforce
+  var ROUNDS = 8;
+  var DAYS = [
+    {h:8,  label:"8 hours",  sub:"humane"},
+    {h:10, label:"10 hours", sub:"standard"},
+    {h:12, label:"12 hours", sub:"hard"},
+    {h:14, label:"14 hours", sub:"brutal"}
+  ];
+  var WAGES = [
+    {w:30, label:"Starvation", sub:"£30 / below subsistence"},
+    {w:40, label:"Subsistence", sub:"£40 / bare survival"},
+    {w:55, label:"Fair",        sub:"£55 / a living wage"},
+    {w:70, label:"Generous",    sub:"£70 / comfort"}
+  ];
+  var SUBSIST = 55;       // wage at/above which workers can buy back product (no glut)
+  var MILE = [{after:3, need:12000},{after:6, need:30000}];
+
+  var state;
+
+  function clamp(x){ return Math.max(0,Math.min(100,x)); }
+  function money(n){ return '£'+Math.round(n).toLocaleString('en-US'); }
+
+  function reset(){
+    state = { i:0, capital:0, vit:70, ten:20, over:false,
+              day:null, wage:null, revealed:false, factoryAct:false,
+              glut:0, strikes:0, crises:0, acts:0 };
+    document.getElementById('log').innerHTML='';
+    logEnt('⚙ The factory opens',
+      'Eight years ahead. Each year, choose the working day and the wage, open the hidden abode to see the split, then run the year. Capital must keep climbing or rivals swallow you.',
+      'Marx’s question in your hands: can a fortune be built on surplus labor without igniting the conflict that fortune depends on hiding?', null, null, null);
+    render();
+  }
+
+  function selDay(h){ if(state.over) return; state.day=h; state.revealed=false; render(); }
+  function selWage(w){ if(state.over) return; state.wage=w; state.revealed=false; render(); }
+
+  function dayObj(){ return DAYS.filter(function(d){return d.h===state.day;})[0]; }
+  function calc(){
+    var day = state.day, wage = state.wage;
+    var created = day*VPH;                      // value one worker's day creates
+    var necHours = wage/VPH;                    // hours to reproduce the wage
+    var surHours = Math.max(0, day - necHours); // unpaid hours
+    var sPerWorker = created - wage;            // surplus value per worker
+    var surplus = WORKERS * sPerWorker;         // total surplus this year
+    var exploit = wage>0 ? (surHours/necHours) : 0; // s/v
+    return {created:created, necHours:necHours, surHours:surHours, sPerWorker:sPerWorker, surplus:surplus, exploit:exploit};
+  }
+
+  function render(){
+    document.getElementById('capV').textContent = money(state.capital);
+    document.getElementById('vitV').textContent = Math.round(state.vit);
+    document.getElementById('tenV').textContent = Math.round(state.ten);
+    var vB=document.getElementById('vitBar'), tB=document.getElementById('tenBar');
+    vB.style.width=clamp(state.vit)+'%';
+    vB.style.background= state.vit>=50?'var(--vit)':(state.vit>=25?'var(--ten)':'var(--bad)');
+    tB.style.width=clamp(state.ten)+'%';
+    tB.style.background= state.ten<50?'var(--vit)':(state.ten<75?'var(--ten)':'var(--bad)');
+
+    var reformEl=document.getElementById('reform');
+    var run=document.getElementById('run'), hint=document.getElementById('hint');
+
+    if(state.over || state.i>=ROUNDS){
+      reformEl.innerHTML='<div class="rno">The books are closed</div><h2>The eight years are over.</h2>'+
+        '<p style="color:var(--muted);margin:0">Read the verdict in the ledger below, then open a new factory to test a different set of choices.</p>';
+      run.disabled=true; hint.style.display='none';
+      document.getElementById('sess').textContent='Final'; document.getElementById('sessN').textContent='';
+      return;
+    }
+
+    hint.style.display='';
+    document.getElementById('sess').textContent='Year '+(state.i+1);
+    document.getElementById('sessN').textContent='of '+ROUNDS;
+
+    // day options (capped by Factory Act)
+    var dayOpts = DAYS.map(function(d){
+      var locked = state.factoryAct && d.h>10;
+      var sel = state.day===d.h ? ' sel capclr':'';
+      return '<button class="opt'+sel+'" data-day="'+d.h+'"'+(locked?' disabled':'')+'>'+
+        d.label+'<small>'+(locked?'barred by Factory Act':d.sub)+'</small></button>';
+    }).join('');
+    var wageOpts = WAGES.map(function(wg){
+      var sel = state.wage===wg.w ? ' sel':'';
+      return '<button class="opt'+sel+'" data-wage="'+wg.w+'">'+wg.label+'<small>'+wg.sub+'</small></button>';
+    }).join('');
+
+    var abode='';
+    if(state.day!=null && state.wage!=null){
+      var c=calc();
+      abode =
+        '<div class="abode">'+
+          '<div class="surface">On the surface: you buy a day’s labor-power for a fair <b>'+money(state.wage)+'</b>, freely agreed. That is all the market lets you see.</div>'+
+          (state.revealed
+            ? '<div class="ledger-day">'+
+                '<div class="daytrack">'+
+                  '<div class="nn" style="flex:'+Math.max(1,c.necHours)+'">PAID · '+(+c.necHours.toFixed(1))+'h</div>'+
+                  '<div class="ss" style="flex:'+Math.max(0.01,c.surHours)+'">UNPAID SURPLUS · '+(+c.surHours.toFixed(1))+'h</div>'+
+                '</div>'+
+                '<p class="reveal-note">He works <b>'+(+c.necHours.toFixed(1))+'h</b> to earn his wage, then <span class="hl">'+(+c.surHours.toFixed(1))+'h for free</span>. Surplus this year: <span class="hl">'+money(c.surplus)+'</span> from '+WORKERS+' workers.</p>'+
+                '<p class="expl">Rate of exploitation s/v = <b>'+Math.round(c.exploit*100)+'%</b>. This is the hidden abode: a fair wage on the surface, unpaid labor underneath.</p>'+
+              '</div>'
+            : '<div class="reveal-wrap"><button class="btn open" id="open">⛏ Open the hidden abode</button></div>')+
+        '</div>';
+    }
+
+    reformEl.innerHTML =
+      '<div class="rno">Year '+(state.i+1)+' · set your terms</div>'+
+      '<h2>How will you run the factory this year?</h2>'+
+      '<div class="ctl"><div class="cl">⏱ The working day</div><div class="opts" id="dayOpts">'+dayOpts+'</div></div>'+
+      '<div class="ctl"><div class="cl">💷 The daily wage</div><div class="opts" id="wageOpts">'+wageOpts+'</div></div>'+
+      abode;
+
+    // wire controls
+    Array.prototype.forEach.call(reformEl.querySelectorAll('[data-day]'), function(b){
+      b.addEventListener('click', function(){ selDay(+b.getAttribute('data-day')); });
+    });
+    Array.prototype.forEach.call(reformEl.querySelectorAll('[data-wage]'), function(b){
+      b.addEventListener('click', function(){ selWage(+b.getAttribute('data-wage')); });
+    });
+    var openBtn=reformEl.querySelector('#open');
+    if(openBtn) openBtn.addEventListener('click', function(){ state.revealed=true; render(); });
+
+    var ready = state.day!=null && state.wage!=null && state.revealed;
+    run.disabled = !ready;
+    hint.textContent = (state.day==null||state.wage==null)
+      ? 'Pick a working day and a wage.'
+      : (!state.revealed ? 'Now open the hidden abode to see the paid and unpaid hours before you commit.'
+                         : 'Run the year. The paid hours cover the wage; the unpaid hours become your capital.');
+  }
+
+  function runYear(){
+    if(state.over) return;
+    var c=calc();
+    var day=state.day, wage=state.wage;
+    var events=[];
+
+    // --- surplus accrues ---
+    var gained = c.surplus;
+
+    // --- worker condition ---
+    var dayEff = {8:6,10:0,12:-8,14:-16}[day];
+    var wageEff = {30:-12,40:-4,55:6,70:12}[wage];
+    state.vit = clamp(state.vit + dayEff + wageEff);
+
+    // --- class tension ---
+    var dayAnger = {8:-4,10:0,12:5,14:10}[day];
+    var wageAnger = {30:7,40:1,55:-4,70:-7}[wage];
+    var tdelta = Math.round((c.exploit-1.2)*9) + dayAnger + wageAnger;
+    if(state.vit<35) tdelta += 5;            // misery stokes anger
+    state.ten = clamp(state.ten + tdelta);
+
+    // --- glut / underconsumption ---
+    if(wage < SUBSIST){ state.glut++; } else { state.glut = 0; }
+
+    // --- strike (tension high) ---
+    var struck=false;
+    if(state.ten>=75){
+      struck=true; gained=0; state.strikes++;
+      state.ten = clamp(state.ten-15);
+      events.push('✊ STRIKE. Tension boiled over — the workers downed tools. This year’s surplus is lost. The reserve army can’t hold them forever.');
+    }
+
+    state.capital += gained;
+
+    // --- Factory Act (first time tension crosses 55) ---
+    if(!state.factoryAct && state.ten>=55){
+      state.factoryAct=true; state.acts++;
+      state.ten=clamp(state.ten-6);
+      events.push('⚖️ FACTORY ACT. Parliament caps the working day at 10 hours. The conflict is now written into law — you can no longer choose 12 or 14.');
+    }
+
+    // --- crisis of overproduction ---
+    var crisis=false;
+    if(state.glut>=3){
+      crisis=true; state.crises++;
+      var loss=Math.round(state.capital*0.25);
+      state.capital -= loss; state.glut=0;
+      state.ten=clamp(state.ten+5);
+      events.push('📉 CRISIS OF OVERPRODUCTION. Years of sub-living wages left workers unable to buy back the goods. The warehouses glut, prices crash, and '+money(loss)+' of capital is destroyed — a crisis of <em>too much</em>.');
+    }
+
+    // --- log the year ---
+    var dObj=dayObj();
+    var wObj=WAGES.filter(function(x){return x.w===wage;})[0];
+    var line = struck
+      ? 'A '+dObj.label+' day at a '+wObj.label.toLowerCase()+' wage — but the year was lost to the strike. Capital unchanged.'
+      : 'A '+dObj.label+' day at a '+wObj.label.toLowerCase()+' wage yields '+money(gained)+' of surplus (s/v = '+Math.round(c.exploit*100)+'%). Capital → '+money(state.capital)+'.';
+    var lesson = struck ? 'Surplus comes only from labor at work; stop the labor and the surplus stops.'
+      : (c.surHours.toFixed(1)+'h of every worker’s day went unpaid. That unpaid time is the whole of your profit.');
+    logEnt('Year '+(state.i+1)+': '+dObj.label+' · '+wObj.label+' wage', line, lesson,
+           events.length?events.join('<br>'):'', null, null);
+
+    // --- lose conditions ---
+    if(state.vit<=0){ return finish('vit'); }
+    if(state.ten>=100){ return finish('revolt'); }
+
+    state.i++;
+    state.day=null; state.wage=null; state.revealed=false;
+
+    // --- competition milestone check ---
+    for(var m=0;m<MILE.length;m++){
+      if(state.i===MILE[m].after && state.capital<MILE[m].need){
+        return finish('boughtout', MILE[m]);
+      }
+    }
+
+    if(state.i>=ROUNDS){ return finish('end'); }
+    render();
+  }
+
+  function finish(reason, mile){
+    state.over=true;
+    var cap=Math.round(state.capital), t=Math.round(state.ten), v=Math.round(state.vit);
+    var cls, msg;
+
+    if(reason==='vit'){
+      cls='lose';
+      msg='🫀 <b>The workforce is used up.</b> Worker condition hit zero — sickness, exhaustion, death. The bodies behind your ledger gave out, and with them the labor that was the only real source of your surplus. Marx’s grimmest point: capital treats living labor as a thing to be consumed, and a thing consumed to nothing cannot produce. Start again and watch the human limit, not just the balance sheet.';
+    } else if(reason==='revolt'){
+      cls='lose';
+      msg='🔥 <b>Revolution.</b> Class tension reached 100. The arrangement you spent years making look fair — a free wage, freely accepted — could not hide the unpaid hours forever. The hidden abode was forced open by the people inside it. "The proletarians have nothing to lose but their chains." You accumulated '+money(cap)+', and then lost all of it.';
+    } else if(reason==='boughtout'){
+      cls='lose';
+      msg='🏭 <b>Bought out.</b> You held only '+money(cap)+' entering Year '+(mile.after+1)+', short of the '+money(mile.need)+' a competitor was accumulating. This is the whip Marx insists is real: a capitalist who declines to extract is not rewarded for his decency — he is swallowed by one who does. "Accumulate, accumulate! That is Moses and the prophets." The system does not let you simply opt out of the pressure.';
+    } else {
+      // survived all 8 years
+      if(cap>=48000 && (state.strikes>0 || state.crises>0 || v<35)){
+        cls='mid';
+        msg='💰 <b>The textbook capitalist.</b> A fortune of '+money(cap)+' — built, the meters show, on long days and thin wages. You weathered '+ (state.strikes?state.strikes+' strike(s)':'no strike')+(state.crises?' and '+state.crises+' crisis(es)':'')+', and worker condition sits at '+v+'. This is exactly Marx’s reading of success: the pile of capital <em>is</em> congealed unpaid labor, and the strikes, Acts and gluts you fought off were not accidents — they were the system’s own contradictions surfacing. You won the game the way capitalism "wins": by deepening the conflict it depends on concealing.';
+      } else if(cap>=48000){
+        cls='win';
+        msg='🎯 <b>You threaded the needle — now notice what it cost.</b> '+money(cap)+' accumulated, tension '+t+', worker condition '+v+', and you survived all eight years. Impressive — and here is the catch Marx would press: even your "balanced" fortune was made of surplus labor. Every pound of that '+money(cap)+' is an hour someone worked and was not paid for. The harmony you achieved on the surface still sat on top of the hidden abode. That gap between the fair-looking wage and the unpaid hour is the whole of the course question.';
+      } else if(cap>=30000){
+        cls='mid';
+        msg='⚖️ <b>A modest, humane firm — and a vulnerable one.</b> '+money(cap)+' with tension at '+t+' and worker condition '+v+'. You kept the conflict low by not pushing extraction to the limit. In the real system, Marx argues, this restraint is punishable: the rival who extracts harder accumulates faster and eventually buys you. You survived the benchmarks this time, but notice how the pressure to accumulate pulls against every decent instinct — that pull is the point.';
+      } else {
+        cls='mid';
+        msg='🧵 <b>You survived — barely.</b> '+money(cap)+', tension '+t+', condition '+v+'. You scraped past the competition benchmarks without igniting a revolution or a glut. Try the ledger again and watch the trade-off directly: every move that fattens capital raises tension or grinds the worker down, and every humane move slows accumulation toward the point where rivals swallow you. The needle is narrow by design — that narrowness is Marx’s thesis about capitalism in one screen.';
+      }
+    }
+
+    logEnt('⚒ THE BOOKS ARE CLOSED', 'Capital '+money(cap)+' · Class tension '+t+' · Worker condition '+v+' · strikes '+state.strikes+' · crises '+state.crises,
+           '', null, cls, msg);
+    render();
+  }
+
+  function logEnt(hd, ver, les, evt, finalCls, finalMsg){
+    var log=document.getElementById('log');
+    var d=document.createElement('div'); d.className='ent';
+    d.innerHTML='<div class="hd">'+hd+'</div>'
+      +(ver?'<div class="ver">'+ver+'</div>':'')
+      +(les?'<div class="les">'+les+'</div>':'')
+      +(evt?'<div class="evt">'+evt+'</div>':'')
+      +(finalMsg?'<div class="final '+(finalCls||'')+'">'+finalMsg+'</div>':'');
+    log.insertBefore(d, log.firstChild);
+  }
+
+  document.getElementById('run').addEventListener('click', runYear);
+  document.getElementById('reset').addEventListener('click', reset);
+  reset();
+})();
+</script>
+</body>
+</html>
